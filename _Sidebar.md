@@ -1,0 +1,68 @@
+### [BingusTools](Home)
+
+**The editor**
+- [Window overview](Window-Overview)
+- [Editing an Identity](Editing-an-Identity)
+- [Skills](Skills)
+- [Passives](Passives)
+- [E.G.O](EGO)
+
+**[Effects](Effects)**
+- [When](When): triggers
+- [Values](Values)
+
+<details>
+<summary><b>Flow control</b></summary>
+
+- [If](If)
+- [ForEach](ForEach)
+- [Chance](Chance)
+- [NextCoin](NextCoin)
+- [Grant](Grant)
+
+</details>
+
+<details>
+<summary><b>Statuses</b></summary>
+
+- [Inflict](Inflict)
+- [Gain](Gain)
+- [Reduce](Reduce)
+- [Activate](Activate)
+- [Burst](Burst)
+- [Potency and Count](Potency-and-Count)
+
+</details>
+
+<details>
+<summary><b>HP, SP and resources</b></summary>
+
+- [Heal](Heal)
+- [Get](Get)
+
+</details>
+
+<details>
+<summary><b>Power and damage</b></summary>
+
+- [Power](Power)
+- [DamageBonus](DamageBonus)
+- [DamageTaken](DamageTaken)
+- [ExtraDamage](ExtraDamage)
+
+</details>
+
+<details>
+<summary><b>Speed</b></summary>
+
+- [Speed](Speed)
+
+</details>
+
+<details>
+<summary><b>Coins and skills</b></summary>
+
+- [Use](Use)
+- [Coin targeting](Coin-Targeting)
+
+</details>
