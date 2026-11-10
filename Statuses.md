@@ -206,6 +206,8 @@ A status that heals SP and fades by 1 Count every turn:
 
 See [Potency-and-Count](Potency-and-Count), [Values](Values) and [When](When).
 
+**An Assist Defense variant.** First in the `<Effect>`, before its `<When>`s, [`<AssistDefense skill="..." protect="source"/>`](AssistDefense) makes the status a variant of Assist Defense (like Lordsguard): the unit that has it takes the unopposed attacks on an ally (with `protect="source"`, only on the unit that inflicted it) and clashes them with that skill. Give it `unique="assist defense"` too.
+
 ## Validation
 
 The editor checks custom statuses with the rest of the Identity or E.G.O, and the line at the bottom of the window shows the first error.

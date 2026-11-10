@@ -14,6 +14,7 @@ The owner of the effect gains a status: Poise, Haste, Protection... With a negat
 | `max` | No | The amount never goes above this number. |
 | `turns` | No | How many turns the status lasts: `1` = this turn, `2` = this turn and the next one... |
 | `next-turn` | No | `true`: the status is not applied now, but at the start of the next turn. |
+| `skill` | No | Only with an Assist Defense status (`assist defense`, or a custom one with `<AssistDefense>`): the `name` of a skill of this Identity, a Clashable Guard or Counter, that the holder clashes with when it helps an ally. See [Assist Defense](AssistDefense). |
 
 **Content:** the amount, a [value](Values): a number (`2`, `-2`) or an expression (`highest resonance`). You need either the content or `value`.
 
@@ -75,7 +76,8 @@ In a passive:
 - **Potency or Count, when you write neither:** the same rule as [Inflict](Inflict). A status that only shows Count (Protection, Haste, Fragile, Damage Up...) gets Count, and the text shows no "+" or "Count": `<Gain status="protection">2</Gain>` reads "Gain 2 Protection". One that shows both (Poise, Sinking...) gets Potency.
 - **Negative amounts** take the status away, like a [Reduce](Reduce) on yourself: "Lose 2 Poise", "Lose 2 Poise Count". At 0 the status is removed.
 - **`turns`, `next-turn`, `random`, `max`** work as in [Inflict](Inflict). With `random`, the text is "Gain 2 of a random status, chosen from Poise and Haste".
-- **Fails to load:** the same cases as [Inflict](Inflict) (no `status`, no amount, a list without `random`, `random` with only one status).
+- **Fails to load:** the same cases as [Inflict](Inflict) (no `status`, no amount, a list without `random`, `random` with only one status, and the `skill` ones).
+- **Assist Defense:** `<Gain status="assist defense" skill="Swiftfeet Protection">1</Gain>` reads "Gain 1 Assist Defense": the skill doesn't show there, but in the skill's own text ("Assist Defense exclusive Skill"). See [Assist Defense](AssistDefense).
 
 ## See also
 

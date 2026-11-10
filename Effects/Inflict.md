@@ -14,6 +14,7 @@ Inflicts a status on the target: Bleed, Sinking, Fragile... It can add to its Po
 | `max` | No | The amount never goes above this number. |
 | `turns` | No | How many turns the status lasts: `1` = this turn, `2` = this turn and the next one... |
 | `next-turn` | No | `true`: the status is not applied now, but at the start of the next turn. |
+| `skill` | No | Only with an Assist Defense status (`assist defense`, or a custom one with `<AssistDefense>`): the `name` of a skill of this Identity, a Clashable Guard or Counter, that the holder clashes with when it helps an ally. See [Assist Defense](AssistDefense). |
 
 **Content:** the amount, a [value](Values): a number (`2`) or an expression (`target sinking / 3`, `clash count`). You need either the content or `value`.
 
@@ -115,6 +116,8 @@ Inside a [ForEach](ForEach) of allies, it reads "give":
   - No amount: `<Inflict status="bleed"> has no amount: write it as content or in value="...".`
   - A list without `random`: `<Inflict status="bleed|sinking"> needs random="true" to pick one of them.`
   - `random` with only one status: `<Inflict random="true" status="bleed"> needs 2 statuses or more, separated by "|".`
+  - `skill` with a status that is not an Assist Defense, with `random`, in an E.G.O, or naming a skill that doesn't exist or is not a Clashable Guard or Counter (see [Assist Defense](AssistDefense)).
+- **Assist Defense:** with `skill`, the unit it reaches helps its allies with a copy of that skill of yours: `<Inflict status="assist defense" skill="Guardian">1</Inflict>`. See [Assist Defense](AssistDefense).
 - Status ids are not checked: a misspelled id (`bleeed`) loads and inflicts a status that does nothing. Use the editor's suggestions in `status`.
 
 ## See also

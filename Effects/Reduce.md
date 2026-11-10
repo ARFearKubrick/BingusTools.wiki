@@ -71,6 +71,7 @@ On every enemy, from a passive (a [ForEach](ForEach)):
 - **Fails to load:**
   - `random`: `<Reduce status="bleed|sinking"> can't be random.` (also a list of statuses without `random`)
   - `next-turn`: `<Reduce status="bleed"> can't be next-turn.`
+  - `skill` (it only works on [Gain](Gain) and [Inflict](Inflict), for [Assist Defense](AssistDefense)): `<Reduce status="assist defense"> can't have skill: ...`
   - No amount: `<Reduce status="bleed"> has no amount: write it as content or in value="...".`
 
 ## See also

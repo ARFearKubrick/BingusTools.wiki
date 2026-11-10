@@ -99,6 +99,7 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 | [`<Activate>`](Activate) | Triggers a status's effect on the target, once or several times. |
 | [`<Burst>`](Burst) | Triggers a Burst (Tremor Burst by default). |
 | [`<Potency>` and `<Count>`](Potency-and-Count) | Only in a custom status: change that same status's Potency or Count. |
+| [`<AssistDefense/>`](AssistDefense) | Only in a custom status, first in its Effect: the status is a variant of Assist Defense (it takes the unopposed attacks on an ally and clashes them). With `skill="..."` on a Gain or Inflict, the skill Assist Defense uses. |
 
 ### HP, SP and resources
 

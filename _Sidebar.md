@@ -37,6 +37,7 @@
 - [Activate](Activate)
 - [Burst](Burst)
 - [Potency and Count](Potency-and-Count)
+- [Assist Defense](AssistDefense)
 
 </details>
 

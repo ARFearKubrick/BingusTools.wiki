@@ -74,6 +74,7 @@
 | `Heads Attack End` | After the hits of each coin that lands Heads. |
 | `Tails Attack End` | After the hits of each coin that lands Tails. |
 | `On Evade` | When an Evade dodges a coin. |
+| `On Assist Defense` | When the unit helps an ally with [Assist Defense](AssistDefense): on the skill it helps with, its passives, custom statuses and granted triggers, with the **attacker** as the target. After that skill's `Before Use` and `On Use` (what it gives doesn't count for them), before `Clash Start`. "When activating the Assist Defense effect". |
 | `On Stagger` | When a hit of the skill staggers its target (or raises its Stagger level: Stagger+, Stagger++), with that target as the target. What the hit's own effects do counts too (Rupture, an [ExtraDamage](ExtraDamage) or a Tremor [Burst](Burst) in its On Hit); hitting a unit that was already staggered does not. After `On Hit`, `Heads Hit` / `Tails Hit`, `Hit after Clash Win` and the `On Crit`s. |
 
 ## Examples
