@@ -31,14 +31,17 @@ When you save, it writes the folder **and** the `.zip` that the game loads. The 
   - **Images…:** the images of the open Identity or E.G.O.
   - **Statuses…:** its custom statuses.
   - **Open Animator:** its animations.
-  - **Reload:** read it again from disk, losing unsaved changes.
+  - **Reload:** read it again from disk (it asks first if there are unsaved changes).
   - **Save (Ctrl+S)**.
   - **ES / EN:** switch the language.
   - **Data folder…:** choose another data folder.
 - **Middle:** the ID info (or the E.G.O page), as in the game.
 - **Bottom bar:** whether it is valid (in green) or why not (in red), and whether there are unsaved changes (the window title also gets a `*`).
 
-Not sure what something is? Hover over it: the tooltip says what it is and how to edit it.
+> [!TIP]
+> Not sure what something is? Hover over it: the tooltip says what it is and how to edit it.
+
+More in [Window overview](Window-Overview).
 
 ## The basic rules
 
