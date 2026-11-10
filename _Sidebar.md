@@ -6,6 +6,12 @@
 - [Skills](Skills)
 - [Passives](Passives)
 - [E.G.O](EGO)
+- [Images](Images)
+- [Statuses](Statuses)
+- [Saving](Saving)
+- [Creating a new Identity or E.G.O](Creating-New)
+
+**[Animator](Animator)**
 
 **[Effects](Effects)**
 - [When](When): triggers
