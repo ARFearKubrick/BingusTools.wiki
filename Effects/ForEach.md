@@ -1,0 +1,179 @@
+# ForEach
+
+`<ForEach>` runs its content once for each unit of a group: *"For up to 2 allies: ..."*, *"For each target: ..."*, *"For the ally with the lowest SP: ..."*. Inside it, the effects go to that unit.
+
+## Syntax
+
+| Attribute | Required | Meaning |
+|---|---|---|
+| `group` | Yes | Which units it goes through. One of the [groups](#groups) below. |
+| `where` | No | Keep only some of them: `min sp`, `max maxhp`, `hp% < 50`, `panic = 0`... joined with `and`. |
+| `order` | No | The order to go through them: `sp` (lowest first), `-sp` (highest first), or `random`. |
+| `maxOccurs` | No | At most this many units. It counts only the units the content **did something to**. |
+| `max-times` | No | Each unit can be the unit of the loop (with the content doing something) at most this many times (1 or more) per period of `limit`: "once per ally". |
+| `limit` | No | Only with `max-times`: when the count goes back to 0. `per turn` (default), `per coin`, `per skill` or `per battle`, as in [When](When#limits-max-times-and-limit). |
+
+**Content:** the effects to run for each unit, as in a [When](When). Inside it, the unit of the loop is `ally` (or `selected`) in [values](Values) and conditions.
+
+### Groups
+
+| `group` | The units |
+|---|---|
+| `targets` | The targets of the skill or the trigger. |
+| `ally targets` | The targets that are allies of this unit. |
+| `enemy targets` | The targets that are enemies of this unit. |
+| `all allies` | The living allies on the field, **this unit included**. |
+| `other allies` | The living allies on the field, **without** this unit (in a [Grant](Grant), without the unit that granted it). |
+| `all enemies` | The living enemies on the field. |
+| `attacked` | The units hit by the attack being resolved (at least one hit not evaded), in the order they were hit, **alive or dead**. Empty outside an attack and its Attack End triggers (`Ally Attack End` and `Enemy Attack End` included). |
+| `other attacked` | Like `attacked`, without this unit ("another ally"). |
+| `main target` | The main target of the skill being used, if it is alive. Empty outside a skill. |
+| `sub-targets` | The other targets of the skill being used (the extra ones from Attack Weight; with Unfocused, all of the skill's targets), the living ones. Empty outside a skill. |
+
+### where
+
+- `min <stat>` / `max <stat>`: only the units with the lowest / highest value. On a tie, all of them.
+- `<stat> < N`, `<stat> > N`, `<stat> = N`: only the units below, above or exactly at N.
+- Join several with `and`. **The comparisons always go first**, wherever you write them: `hp% < 50 and min hp` is "the one with the least HP among those below 50%".
+
+### order
+
+- `<stat>`: from lowest to highest (`sp`). `-<stat>`: from highest to lowest (`-sp`). On a tie, by deployment order.
+- `random`: a random order, drawn again each time it runs.
+- Without `order`: dashboard order, fastest first (and, at the same Speed, by deployment order).
+
+Stats for `where` and `order`: `hp`, `hp%`, `maxhp`, `hp-prev`, `hp-lost-last`, `sp`, `sp-prev`, `speed`, `negatives`, `shield`, `staggered`, `panic`, `reson`, `a-reson`, `attack-damage` and `targeting` (how many Skills of other units target it this turn). See [Values](Values#stats) for what each one is.
+
+The steps are always: `group` → `where` → `order` → `maxOccurs`. So `order="sp" maxOccurs="2"` is "the 2 allies with the lowest SP", which `where="min sp"` can't do (it only keeps the ones tied at the lowest).
+
+## Examples
+
+On a passive (Information Relay, LCB Sinner Yi Sang):
+```xml
+<When condition="Combat Start">
+    <ForEach group="all allies" maxOccurs="2">
+        <If condition="ally speed" less-than="this speed">
+            <Then><Inflict status="damage up">1</Inflict></Then>
+        </If>
+    </ForEach>
+</When>
+```
+**In game:** Combat Start: For up to 2 allies: if their Speed is lower than this unit's, give 1 Damage Up
+
+With `where` (Information Neutralization, LCB Sinner Yi Sang):
+```xml
+<When condition="Turn End">
+    <ForEach group="all allies" where="min sp" maxOccurs="1">
+        <If condition="ally sp" less-than="ally sp-prev">
+            <Then><Heal sp="10"/></Then>
+        </If>
+    </ForEach>
+</When>
+```
+**In game:** Turn End: For 1 ally with the lowest SP: if their SP is lower than at the start of the turn, heal 10 SP
+
+Two conditions in `where`, on a passive:
+```xml
+<When condition="Turn End">
+    <ForEach group="all allies" where="hp% < 50 and min hp" maxOccurs="1">
+        <Heal hp="10"/>
+    </ForEach>
+</When>
+```
+**In game:** Turn End: For 1 ally with the lowest HP and less than 50% HP: heal 10 HP
+
+With `order`, on a coin (E.G.O Representation Emitter):
+```xml
+<When condition="Attack End">
+    <ForEach group="all allies" order="sp" maxOccurs="4">
+        <Heal sp="12"/>
+    </ForEach>
+</When>
+```
+**In game:** [Attack End] For the 4 allies with the lowest SP: heal 12 SP
+
+`where` and `order` together, on a passive (Ripple, E.G.O Land of Illusion):
+```xml
+<When condition="Combat Start">
+    <ForEach group="all allies" where="panic = 0" order="sp" maxOccurs="1">
+        <Heal sp="this a-reson"/>
+    </ForEach>
+</When>
+```
+**In game:** Combat Start: For the ally not in Panic with the lowest SP: heal SP by (this unit's highest A-Reson.)
+
+Highest first, on a passive:
+```xml
+<When condition="Turn End">
+    <ForEach group="all allies" order="-hp" maxOccurs="1">
+        <Inflict status="protection">2</Inflict>
+    </ForEach>
+</When>
+```
+**In game:** Turn End: For the ally with the highest HP: give 2 Protection
+
+A random ally, on a coin (E.G.O To Pathos Mathos):
+```xml
+<When condition="On Kill">
+    <ForEach group="other allies" order="random" maxOccurs="1">
+        <Inflict status="damage up">1</Inflict>
+    </ForEach>
+</When>
+```
+**In game:** [On Kill] For a random other ally: give 1 Damage Up
+
+Every target, in a skill's own Effect:
+```xml
+<When condition="On Use">
+    <ForEach group="targets">
+        <Inflict status="sinking">2</Inflict>
+    </ForEach>
+</When>
+```
+**In game:** [On Use] For each target: inflict 2 Sinking
+
+Once per ally, on a passive:
+```xml
+<When condition="Enemy Attack End">
+    <ForEach group="other attacked" maxOccurs="1" max-times="1">
+        <If condition="ally attack-damage" more-than="0">
+            <Then><Heal hp="5"/></Then>
+        </If>
+    </ForEach>
+</When>
+```
+**In game:** Enemy Attack End: For up to 1 other attacked ally (once per ally): if they took damage from the attack, heal 5 HP
+
+Less damage to sub-targets, in a skill's own Effect:
+```xml
+<When condition="Always">
+    <ForEach group="sub-targets">
+        <DamageBonus>-50</DamageBonus>
+    </ForEach>
+</When>
+```
+**In game:** Deal -50% damage against sub-targets
+
+## Details
+
+- **Who is who inside a ForEach:**
+  - `ally` and `selected` are the unit of the loop (the same thing, two names).
+  - `this` and `user` are still the owner of the effect.
+  - `target` is still the target of the trigger, not the unit of the loop.
+- **Where each effect goes:** [Inflict](Inflict), [Reduce](Reduce), [Heal](Heal), [ExtraDamage](ExtraDamage), [Activate](Activate) and [Burst](Burst) go to the unit of the loop. [Gain](Gain) always goes to the owner: `For each attacked enemy: ... gain 2 Poise` gives the Poise to this unit. [Grant](Grant) gives the trigger to the unit of the loop. The [Power](Power)s still go to the skill in use.
+- **"give" instead of "inflict".** An [Inflict](Inflict) inside a ForEach of allies (`all allies`, `other allies`, `ally targets`) reads **give** in the description: `For each ally: give 1 Protection`. With the other groups it reads **inflict**.
+- **`maxOccurs` counts only the units the content did something to.** If an [If](If) inside is false (or a [Chance](Chance) fails) for a unit, it doesn't count and the loop goes on to the next one. With `order="random" maxOccurs="1"`, if the content does nothing to the drawn unit, it tries the next one.
+- **`max-times`** is counted by the owner of the effect, per unit and per ForEach. The default `limit` is always `per turn`.
+- `attacked` keeps the units that died: "killed" is `<If condition="ally hp" equals="0">`.
+- In `Always`, `<ForEach group="sub-targets">` with only a [DamageBonus](DamageBonus) inside is a bonus **against** those units.
+- In the editor you can type `<` and `>` in `where` as they are (`where="hp% < 50"`). In a hand-written XML file they must be `&lt;` and `&gt;`.
+- **What fails to load:**
+  - `order="random"` in an `Always`: `order="random" does not work inside an Always: it would pick again on every check.`
+  - `max-times` in an `Always`: `<ForEach max-times> does not work inside an Always: it is checked again and again.`
+  - `limit` without `max-times`: `<ForEach limit="per battle"> needs max-times="...".`
+  - A stat that doesn't exist in `order`: `order="spd": use a stat (hp, hp%, maxhp, hp-prev, hp-lost-last, sp, sp-prev, speed, negatives, shield, staggered, panic, reson, a-reson, attack-damage, targeting), with a - before it for the highest first ("-sp"), or "random".`
+  - A status (or anything that is not a stat) in `where`: `Unknown stat 'bleed': use hp, hp%, maxhp, ...`. To filter by a status, use an [If](If) inside: `<If condition="ally status" status="bleed" more-than="0">`.
+
+## See also
+
+- [Effects](Effects) · [If](If) · [Grant](Grant) · [Values](Values) · [Inflict](Inflict) · [Gain](Gain) · [Heal](Heal) · [Coin-Targeting](Coin-Targeting)
