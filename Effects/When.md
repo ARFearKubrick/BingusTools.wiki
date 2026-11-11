@@ -77,6 +77,19 @@
 | `On Assist Defense` | When the unit helps an ally with [Assist Defense](AssistDefense): on the skill it helps with, its passives, custom statuses and granted triggers, with the **attacker** as the target. After that skill's `Before Use` and `On Use` (what it gives doesn't count for them), before `Clash Start`. "When activating the Assist Defense effect". |
 | `On Stagger` | When a hit of the skill staggers its target (or raises its Stagger level: Stagger+, Stagger++), with that target as the target. What the hit's own effects do counts too (Rupture, an [ExtraDamage](ExtraDamage) or a Tremor [Burst](Burst) in its On Hit); hitting a unit that was already staggered does not. After `On Hit`, `Heads Hit` / `Tails Hit`, `Hit after Clash Win` and the `On Crit`s. |
 
+### Retreat
+
+See [Retreat](Retreat).
+
+| Trigger | When it fires |
+|---|---|
+| `On Retreat` | When the unit retreats, at the end of the turn (after `Turn End` and the deaths), before it leaves: its passives, custom statuses and granted triggers. "Upon Retreat". |
+| `On Ally Retreat` | When **another** ally retreats, after its `On Retreat`: the other living allies (field and support), with the **retreating ally** as the target. |
+| `On Substitute` | At the start of the turn in which the unit enters from the reserve, before `Turn Start`: its passives, custom statuses and granted triggers. Nothing shows in the combat log. "On the turn this unit Substituted or Returned": `<When condition="On Substitute" or="On Return">`. |
+| `On Ally Substitute` | At the start of the turn in which **another** ally enters from the reserve: the other allies (field and support), with the **entering ally** as the target. |
+| `On Return` | At the start of the turn in which the unit comes back after retreating, before `Turn Start`. Its statuses with `retreat="keep"` are back by then. |
+| `On Ally Return` | At the start of the turn in which **another** ally comes back after retreating, with that ally as the target. |
+
 ## Examples
 
 On a coin:

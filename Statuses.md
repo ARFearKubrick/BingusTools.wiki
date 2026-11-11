@@ -135,6 +135,7 @@ The attributes of `<Status>`, with the label the panel shows for each one:
 | `color` (**Color**) | Hex colour (`#9ad0ff`) of the text that pops up when it is inflicted (*"Nails + 2"*). | White |
 | `hidden` (**Hidden**) | `true`: the game does not draw it, neither under the unit nor when it is inflicted, and it does not take a slot in the row of statuses. It still works in combat. | `false` |
 | `unique` (**Unique of**) | The status it is a unique version of: `unique="bleed"` makes it *Unique Bleed*. See [below](#unique). | None |
+| `retreat` (**On Retreat**) | What happens to it when its holder retreats: `clear`, `keep` or `expire`. See [below](#retreat). | `clear` |
 | `<Description>` (**Description**) | Its explanation, with **X** for its Potency and **Y** for its Count. The game replaces them with the real numbers. | The one generated from its `<Effect>` |
 | `<Effect>` (**Effect**) | What it does. See [The status's Effect](#the-statuss-effect). | None: it does nothing by itself |
 
@@ -147,6 +148,17 @@ A status is removed as soon as a number that goes down reaches 0. `keep-at-zero`
 - **`both`:** it is only removed when both are 0.
 
 With both numbers at 0, it is always removed.
+
+### retreat
+
+When its holder [retreats](Retreat), the status stays still while the unit is away: it neither runs nor wears off. Then:
+- **`clear`** (the default, also for every status of the game): it is removed when the unit comes back to the field.
+- **`keep`:** it comes back with the unit. Like Courier Trunk: *"Stack does not expire upon Retreat; it is stored instead"*.
+- **`expire`:** it is removed as soon as the unit retreats. Like Launcher: *"Expires upon Retreat"*.
+
+Of the next-turn statuses, only the `keep` ones stay when the unit retreats. With `keep` or `expire`, the generated description ends with the game's sentence (*"Does not expire upon Retreat; it is stored instead"*, *"Expires upon Retreat"*); a hand-written `<Description>` doesn't get it.
+
+To change it when the unit comes back, use `On Return` in its own Effect: `<When condition="On Return" max-times="1" limit="per battle"><Count set="true">status count + 1 / 2</Count></When>` halves its Count, rounding up.
 
 ### unique
 

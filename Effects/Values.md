@@ -51,6 +51,8 @@ A value is one of these:
 | `reson` | Its highest Resonance this turn (how many skills of that sin its side chose). 0 in `Turn Start`. |
 | `a-reson` | Its highest Absolute Resonance this turn (the length of its streak, 3 or more); 0 if none, and 0 in `Turn Start`. |
 | `attack-damage` | The damage it took from the attack being resolved (back to 0 when each attack on it starts). |
+| `retreats` | How many times it has retreated in this combat ([Retreat](Retreat)). |
+| `away-turns` | The turns of its last absence from the field, in the reserve or retreated; 0 if it was never away. It keeps the value once back. |
 | `targeting` | Only in `where` and `order` of a [ForEach](ForEach): how many Skills of other units target it this turn. As a value, write `targeting <unit>`. |
 
 ### Battle values
@@ -65,6 +67,8 @@ A value is one of these:
 | `skill pierce`, `skill slash`, `skill blunt` | 1 if the skill in use is of that attack type, 0 otherwise. |
 | `alive allies` | Living units on the field on this unit's side, itself included. |
 | `alive enemies` | Living units on the field on the other side. |
+| `backup allies` | Units of this side waiting to enter: the reserve and the ones that retreated and will come back. |
+| `backup enemies` | The same, on the other side. |
 | `coin heads`, `coin tails` | 1 if the coin being resolved landed Heads / Tails, 0 otherwise. |
 | `prev-coin heads`, `prev-coin tails` | 1 if the previous coin of this skill's attack landed Heads / Tails. |
 | `prev-coin hit` | 1 if the previous coin hit at least one target. |
@@ -190,6 +194,8 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 | `target a-reson`, `user a-reson`, `ally a-reson` | Its highest Absolute Resonance this turn (the length of its streak, 3 or more); 0 if none. 0 in `Turn Start`. |
 | `target attack-damage`, `user attack-damage`, `ally attack-damage` | The damage it took from the attack being resolved. With `group="attacked"` and `more-than="0"`: "they took damage from the attack". |
 | `target trait`, `user trait`, `ally trait` | 1 if the unit has the `<Trait>` in `trait="..."` (not case-sensitive), 0 if not. |
+| `target retreats`, `user retreats`, `ally retreats` | How many times it has retreated in this combat. `equals="0"` reads "has not Retreated this Encounter": a [Retreat](Retreat) only once. |
+| `target away-turns`, `user away-turns`, `ally away-turns` | The turns of its last absence from the field (in the reserve or retreated). As a value: "this unit's turns spent in Retreat or as a Backup unit". |
 | `targeting target`, `targeting user`, `targeting ally` | How many Skills of other units target that unit this turn. Counted when the combat phase starts: 0 in `Turn Start`. `more-than="2"` reads "is targeted by 3+ Skills". |
 | `target weak` | 1 if the target is Weak or Fatal (resistance above 1) to the attack type **or** the sin of the skill in use, 0 if not (or without a skill). |
 | `target main` | 1 if the target is the main target of the skill in use, 0 if it is a sub-target (or without a skill). Useful in the On Hit of an Unfocused skill or a `<SubTargets/>` coin (see [Coin-Targeting](Coin-Targeting)). |
@@ -200,6 +206,8 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 | `unopposed` | 1 while the skill in use attacks without a clash, 0 otherwise. |
 | `alive allies` | Living units on the field on the owner's side, the owner included. |
 | `alive enemies` | Living units on the field on the other side. |
+| `backup allies` | Units of the owner's side waiting to enter: the reserve and the ones that retreated and will come back. `more-than="0"`: "there are Backup units". |
+| `backup enemies` | The same, on the other side. `equals="0"`: "the enemy has no Backup units". |
 | `skill pierce` | 1 if the skill in use is Pierce, 0 if not (or without a skill). In a [Grant](Grant), the skill of the unit that has it. |
 | `skill slash` | 1 if the skill in use is Slash, 0 if not. |
 | `skill blunt` | 1 if the skill in use is Blunt, 0 if not. |

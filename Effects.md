@@ -139,6 +139,12 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 |---|---|
 | [`<Use>`](Use) | Reuses a coin, or uses another skill (or the same one) as an extra attack, or instead of the current one. |
 
+### Leaving the field
+
+| Element | What it does |
+|---|---|
+| [`<Retreat>`](Retreat) | The unit recovers from Stagger and leaves the field at the end of the turn, without dying, and comes back later (Battlefield Retreat). |
+
 ### Coin targeting
 
 These go first in the `<Effect>`, before the `<When>`s.
