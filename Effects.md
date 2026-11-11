@@ -156,6 +156,13 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 |---|---|
 | [`<Retreat>`](Retreat) | The unit recovers from Stagger and leaves the field at the end of the turn, without dying, and comes back later (Battlefield Retreat). |
 
+### Field statuses
+
+| Element | What it does |
+|---|---|
+| [`<Field>`](Field) | Activates or deactivates a field status (a value of the field both sides share, like Bloodfeast), or adds to it. |
+| [`<Consume>`](Field) | Consumes up to an amount of a field status: `<Then>` with `consumed` if it took anything, `<Else>` if not. |
+
 ### Targets
 
 | Element | What it does |

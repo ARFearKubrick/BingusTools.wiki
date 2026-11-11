@@ -7,6 +7,7 @@ Values go in:
 - the amount of [Inflict](Inflict), [Gain](Gain) and [Reduce](Reduce) (as content or in `value`);
 - `hp` and `sp` of [Heal](Heal), the amount of [ExtraDamage](ExtraDamage) and of the [Power](Power)s (`CoinPower`, `BasePower`, `FinalPower`, `ClashPower`), [AttackWeight](AttackWeight), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken) and [Speed](Speed);
 - `more-than` and `less-than` of an [If](If);
+- the amount of a [Field](Field) and the `max` of a [Consume](Field);
 - inside a custom status, the amount of `<Potency>` and `<Count>` ([Potency-and-Count](Potency-and-Count)).
 
 ## Syntax
@@ -19,6 +20,9 @@ A value is one of these:
 | `<unit> <stat>` | `this speed`, `target sp`, `selected sp-prev` | A [stat](#stats) of a [unit](#units). |
 | `<unit> <status>` | `target sinking`, `this poise` | The Potency of that status on the unit, 0 if it doesn't have it. For a status that only shows a Count (Haste, Protection, a custom status with `display="count"`), its Count. |
 | `<unit> <status> count` | `target burn count`, `this poise count` | The Count of that status on the unit. |
+| `field <status>`, `field <status> consumed` | `field bloodfeast` | A [field status](Field): its value (0 if it isn't active), or what every unit has consumed of it this combat. |
+| `<unit> <status> consumed` | `this bloodfeast consumed` | What that unit has consumed of a [field status](Field) this combat. |
+| `consumed` | `consumed / 5` | **Only inside the `<Then>` of a [Consume](Field):** how much it consumed. |
 | `targeting <unit>` | `targeting this`, `targeting target`, `targeting ally` | How many Skills of **other** units target that unit this turn (main target or extra; each slot counts once; defenses count too). |
 | A battle value | `highest resonance`, `clash count`, `damage dealt` | A value that is not about a unit. See the [battle values](#battle-values). |
 | `status potency`, `status count` | `status count / 2` | **Only in the Effect of a custom status:** the Potency / Count of that status on its holder. The description shows them as X and Y. See [Statuses](Statuses). |
@@ -221,6 +225,8 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 | `prev-coin hit` | 1 if the previous coin hit at least one target (if all of them evaded, 0). |
 | `damage dealt` | The damage of the hit being resolved (including what the Shield stopped and the overkill). Valid in `On Hit`, `Heads Hit`, `Tails Hit`, `Hit after Clash Win`, the `On Crit`s and `On Kill`; 0 outside a hit. |
 | `win rate` | The clash win rate of the skill in use, 0-100: the chance to win the first roll, without ties, the same the player sees on the card (no passives or effects). Calculated when the clash starts, before `Before Use`; 0 outside a clash. With `is`, a word: `is="favored or above"` (see [If](If#values-of-is)). |
+| `field status` | The sum of the values of the [field statuses](Field) in `status="..."` (`status="bloodfeast"`); 0 if they aren't active. `more-than="0"` reads "there is 1+ Buffet on the field". |
+| `trigger status` | Only in `On Ally Status Damage` and `On Ally Consume` ([When](When#field-statuses)): 1 if the status that fired it is one of `status="..."` (`status="bleed+burn"`), 0 if not. `equals="1"` reads "it comes from Bleed". |
 | `team identity` | 1 if an Identity named in `identity="..."` (not case-sensitive) is or was on the owner's team in this combat: field or support, alive or defeated. The owner itself counts. |
 | `status potency` | **Only in the Effect of a custom status:** the Potency of that status on its holder. Shown as X. |
 | `status count` | **Only in the Effect of a custom status:** the Count of that status on its holder. Shown as Y. |

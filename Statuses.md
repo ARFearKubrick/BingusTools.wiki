@@ -136,6 +136,8 @@ The attributes of `<Status>`, with the label the panel shows for each one:
 | `hidden` (**Hidden**) | `true`: the game does not draw it, neither under the unit nor when it is inflicted, and it does not take a slot in the row of statuses. It still works in combat. | `false` |
 | `unique` (**Unique of**) | The status it is a unique version of: `unique="bleed"` makes it *Unique Bleed*. See [below](#unique). | None |
 | `retreat` (**On Retreat**) | What happens to it when its holder retreats: `clear`, `keep` or `expire`. See [below](#retreat). | `clear` |
+| `field` (**Field**) | `true`: it is a field status, a value of the field that no unit holds. See [below](#field-statuses). | `false` |
+| `stores` (**Stores**) | Only with `field="true"`: what fills it: `bleed`, `burn` (the damage of that status) or `ally heal` (the healing of the allies); several with `+`. See [below](#field-statuses). | None |
 | `<Description>` (**Description**) | Its explanation, with **X** for its Potency and **Y** for its Count. The game replaces them with the real numbers. | The one generated from its `<Effect>` |
 | `<Effect>` (**Effect**) | What it does. See [The status's Effect](#the-statuss-effect). | None: it does nothing by itself |
 
@@ -159,6 +161,24 @@ When its holder [retreats](Retreat), the status stays still while the unit is aw
 Of the next-turn statuses, only the `keep` ones stay when the unit retreats. With `keep` or `expire`, the generated description ends with the game's sentence (*"Does not expire upon Retreat; it is stored instead"*, *"Expires upon Retreat"*); a hand-written `<Description>` doesn't get it.
 
 To change it when the unit comes back, use `On Return` in its own Effect: `<When condition="On Return" max-times="1" limit="per battle"><Count set="true">status count + 1 / 2</Count></When>` halves its Count, rounding up.
+
+### Field statuses
+
+With `field="true"`, the status isn't on any unit: it is **a value of the field**, one per combat, shared by both sides. Bloodfeast, Scorchfield and Buffet are like that.
+
+- It is turned on with `<Field status="..." activate="true"/>`, changed with `<Field status="...">N</Field>` and spent with `<Consume>`. See [Field](Field).
+- While it is active, it fills up with what `stores` says:
+  - **A status** (`bleed` for Bloodfeast, `burn` for Scorchfield): the HP damage of that status that **any unit** takes, of either side. What the Shield stops doesn't count.
+  - **`ally heal`** (Buffet): the HP healed by **the allies of the units that activated it**. If both sides activate it, the healing of both counts. Healing above Max HP doesn't count.
+- Its maximum is `max-potency`; for a field status it is **999** by default.
+- It goes back to 0 in every combat.
+- It can't have an `<Effect>` or be `unique`, and it can't be given with [Inflict](Inflict) or [Gain](Gain).
+- The game doesn't show field statuses yet.
+
+```xml
+<Status id="bloodfeast" field="true" stores="bleed"/>
+<Status id="buffet" field="true" stores="ally heal"/>
+```
 
 ### unique
 
@@ -232,6 +252,9 @@ The editor checks custom statuses with the rest of the Identity or E.G.O, and th
   - Unique of itself: `<Status id="nails">: unique="nails" can't be itself.`
   - Unique of a unique status: `<Status id="nails">: unique="..." is a unique status itself (unique="..."); they don't chain.`
   - `<Potency>`, `<Count>`, `status potency` or `status count` outside a status: `<Count> only works in the <Effect> of a <Status> (Status.xsd): it changes that status.`
+  - A field status with an Effect: `<Status id="bloodfeast" field="true"> can't have an <Effect>: no unit holds a field status.`
+  - A unique field status: `<Status id="bloodfeast" field="true"> can't be unique.`
+  - `stores` without `field="true"`: `<Status id="bloodfeast" stores="bleed">: stores only works with field="true".`
   - Any error in its `<Effect>`, as in any other effect.
 
 > [!NOTE]
