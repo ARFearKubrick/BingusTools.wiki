@@ -63,6 +63,7 @@ A value is one of these:
 | `turn` | The turn number (the first is 1). |
 | `clash count` | The clash rounds of the skill in use: during the clash, the current round; when attacking afterwards, how many it had; unopposed, 0. |
 | `clash won` | 1 while the skill in use attacks after winning its clash, 0 otherwise. |
+| `stagger by damage` | Only in `When Staggered` ([When](When)): 1 if damage staggered the unit (a hit or an effect's damage), 0 if a raised threshold did (Tremor Burst, a winning Clashable Guard, [StaggerThreshold](StaggerThreshold)). |
 | `unopposed` | 1 while the skill in use attacks without a clash, 0 otherwise. |
 | `skill pierce`, `skill slash`, `skill blunt` | 1 if the skill in use is of that attack type, 0 otherwise. |
 | `alive allies` | Living units on the field on this unit's side, itself included. |
@@ -202,6 +203,7 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 | `highest resonance` | The highest Resonance of the player this turn. With `is="absolute"`: whether it is Absolute. |
 | `turn` | The number of the turn being played (the first is 1). |
 | `clash count` | Clash rounds of the skill in use: during the clash, the current round; when attacking afterwards, how many it had; in an unopposed attack, 0. |
+| `stagger by damage` | Only in `When Staggered`: 1 if damage staggered the unit, 0 if a raised threshold did. `equals="1"`: "Staggered by damage" (see [RecoverStagger](RecoverStagger)). |
 | `clash won` | 1 while the skill in use attacks after winning its clash; 0 during the clash, unopposed, or without a skill. `equals="1"`: "in a won clash". |
 | `unopposed` | 1 while the skill in use attacks without a clash, 0 otherwise. |
 | `alive allies` | Living units on the field on the owner's side, the owner included. |

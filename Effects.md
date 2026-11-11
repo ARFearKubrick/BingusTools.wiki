@@ -125,6 +125,17 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 | [`<DamageTaken>`](DamageTaken) | +N % damage taken, while it is on (inside `Always`). |
 | [`<ExtraDamage>`](ExtraDamage) | Deals extra damage, pure or of a type and sin; it is not a hit. |
 
+### Stagger and minimum HP
+
+| Element | What it does |
+|---|---|
+| [`<PreventStagger>`](PreventStagger) | "Cannot be Staggered": by anything, by damage, by some statuses' damage or by its own HP costs; keeping or spending the threshold. |
+| [`<MinimumHP>`](MinimumHP) | "Cannot fall below 1 HP": damage from those sources doesn't take the HP below a value. |
+| [`<NullifyDamage/>`](NullifyDamage) | Only in `On Fatal Damage`: that damage is left at 0. |
+| [`<StaggerThreshold>`](StaggerThreshold) | Raises (positive) or lowers (negative) the next pending Stagger Threshold. |
+| [`<RemoveThreshold>`](RemoveThreshold) | Removes the next pending Stagger Threshold, or all of them, without staggering. |
+| [`<RecoverStagger/>`](RecoverStagger) | "Recover from Stagger", right away. |
+
 ### Speed
 
 | Element | What it does |

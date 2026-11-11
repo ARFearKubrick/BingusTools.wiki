@@ -182,7 +182,7 @@ A status cannot be unique of itself, and it cannot be unique of another unique s
 The `<Effect>` of a status works **like a passive of the unit that has it**, for as long as it has it:
 - **`this`** (or **`user`**) is the unit that has the status; **`target`** is the target of the trigger.
 - Its `<When>`s fire on the same triggers as passives: `On Hit`, `Turn Start`, `Turn End`, `Clash Win`... (see [When](When)). They run after the passives of that unit.
-- An `Always` is on while the unit has the status, and goes off when the status is removed.
+- An `Always` is on while the unit has the status, and goes off when the status is removed. That is how a status keeps the unit from being Staggered ([PreventStagger](PreventStagger)) or from falling below 1 HP ([MinimumHP](MinimumHP)) while it has it; and a `When Staggered` with [RecoverStagger](RecoverStagger) makes it recover from Stagger ("when Staggered, recover from Stagger").
 
 It is written like any other effect (see [Effects](Effects)). Inside it, and **only** there, three more things work:
 

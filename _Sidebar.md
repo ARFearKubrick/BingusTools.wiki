@@ -60,6 +60,18 @@
 </details>
 
 <details>
+<summary><b>Stagger and minimum HP</b></summary>
+
+- [PreventStagger](PreventStagger)
+- [MinimumHP](MinimumHP)
+- [NullifyDamage](NullifyDamage)
+- [StaggerThreshold](StaggerThreshold)
+- [RemoveThreshold](RemoveThreshold)
+- [RecoverStagger](RecoverStagger)
+
+</details>
+
+<details>
 <summary><b>Speed</b></summary>
 
 - [Speed](Speed)

@@ -12,7 +12,7 @@
 | `max-times` | No | It fires at most this many times (1 or more) per period of `limit`, for each unit that has it. |
 | `limit` | No | Only with `max-times`: when the count goes back to 0. `per turn`, `per coin`, `per skill` or `per battle` (see [Limits](#limits-max-times-and-limit)). |
 
-**Content:** the effects, in the order they run: [Inflict](Inflict), [Gain](Gain), [Reduce](Reduce), [Heal](Heal), [ExtraDamage](ExtraDamage), [Get](Get), [Activate](Activate), [Burst](Burst), [Power](Power), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), [Speed](Speed), [Use](Use), and the flow elements [If](If), [ForEach](ForEach), [Chance](Chance), [NextCoin](NextCoin) and [Grant](Grant).
+**Content:** the effects, in the order they run: [Inflict](Inflict), [Gain](Gain), [Reduce](Reduce), [Heal](Heal), [ExtraDamage](ExtraDamage), [Get](Get), [Activate](Activate), [Burst](Burst), [Power](Power), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), [Speed](Speed), [Use](Use), [PreventStagger](PreventStagger), [MinimumHP](MinimumHP), [NullifyDamage](NullifyDamage), [StaggerThreshold](StaggerThreshold), [RemoveThreshold](RemoveThreshold), [RecoverStagger](RecoverStagger), [Retreat](Retreat), and the flow elements [If](If), [ForEach](ForEach), [Chance](Chance), [NextCoin](NextCoin) and [Grant](Grant).
 
 ## Triggers
 
@@ -76,6 +76,15 @@
 | `On Evade` | When an Evade dodges a coin. |
 | `On Assist Defense` | When the unit helps an ally with [Assist Defense](AssistDefense): on the skill it helps with, its passives, custom statuses and granted triggers, with the **attacker** as the target. After that skill's `Before Use` and `On Use` (what it gives doesn't count for them), before `Clash Start`. "When activating the Assist Defense effect". |
 | `On Stagger` | When a hit of the skill staggers its target (or raises its Stagger level: Stagger+, Stagger++), with that target as the target. What the hit's own effects do counts too (Rupture, an [ExtraDamage](ExtraDamage) or a Tremor [Burst](Burst) in its On Hit); hitting a unit that was already staggered does not. After `On Hit`, `Heads Hit` / `Tails Hit`, `Hit after Clash Win` and the `On Crit`s. |
+
+### Stagger and fatal damage
+
+On the unit itself: its passives, custom statuses and granted triggers.
+
+| Trigger | When it fires |
+|---|---|
+| `When Staggered` | When the unit **itself** is Staggered (or its Stagger level rises), by a hit, by an effect's damage or by a raised threshold; not when a [PreventStagger](PreventStagger) stops it. With the unit that hit it as the target, if a hit did it. It fires right before the log line that carries the `STAGGER` (after the attacker's `On Stagger`), so what it does goes on that line. The value `stagger by damage` says whether damage did it ([Values](Values)). See [RecoverStagger](RecoverStagger). |
+| `On Fatal Damage` | When damage (a hit or an effect) is about to leave the unit **itself** at 0 HP, before it is applied. With the attacker as the target, if it is a hit. What it does counts for that damage already: [NullifyDamage](NullifyDamage) nullifies it and [MinimumHP](MinimumHP) leaves the unit at 1 HP. |
 
 ### Retreat
 
