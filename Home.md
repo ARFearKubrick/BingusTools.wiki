@@ -84,7 +84,7 @@ The first time, the editor follows the language of Windows (Spanish if Windows i
   - Statuses: [Inflict](Inflict) · [Gain](Gain) · [Reduce](Reduce) · [Activate](Activate) · [Burst](Burst) · [Potency and Count](Potency-and-Count) · [Assist Defense](AssistDefense)
   - [Heal](Heal) · [Get](Get) · [Power](Power) · [DamageBonus](DamageBonus) · [DamageTaken](DamageTaken) · [ExtraDamage](ExtraDamage) · [Speed](Speed)
   - Stagger and minimum HP: [PreventStagger](PreventStagger) · [MinimumHP](MinimumHP) · [NullifyDamage](NullifyDamage) · [StaggerThreshold](StaggerThreshold) · [RemoveThreshold](RemoveThreshold) · [RecoverStagger](RecoverStagger)
-  - [Use](Use) · [Coin targeting](Coin-Targeting) · [Retreat](Retreat)
+  - [Use](Use) · [AttackWeight](AttackWeight) · [Coin targeting](Coin-Targeting) · [Retreat](Retreat)
 - [Images](Images)
 - [Statuses](Statuses)
 - [Saving](Saving)

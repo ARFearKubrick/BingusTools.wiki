@@ -82,6 +82,7 @@
 <summary><b>Coins and skills</b></summary>
 
 - [Use](Use)
+- [AttackWeight](AttackWeight)
 - [Coin targeting](Coin-Targeting)
 
 </details>

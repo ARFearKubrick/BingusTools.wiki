@@ -5,7 +5,7 @@ A **value** is a number the game works out when the effect runs: a plain number 
 Values go in:
 
 - the amount of [Inflict](Inflict), [Gain](Gain) and [Reduce](Reduce) (as content or in `value`);
-- `hp` and `sp` of [Heal](Heal), the amount of [ExtraDamage](ExtraDamage) and of the [Power](Power)s (`CoinPower`, `BasePower`, `FinalPower`, `ClashPower`), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken) and [Speed](Speed);
+- `hp` and `sp` of [Heal](Heal), the amount of [ExtraDamage](ExtraDamage) and of the [Power](Power)s (`CoinPower`, `BasePower`, `FinalPower`, `ClashPower`), [AttackWeight](AttackWeight), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken) and [Speed](Speed);
 - `more-than` and `less-than` of an [If](If);
 - inside a custom status, the amount of `<Potency>` and `<Count>` ([Potency-and-Count](Potency-and-Count)).
 

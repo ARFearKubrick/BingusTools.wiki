@@ -160,7 +160,7 @@ Less damage to sub-targets, in a skill's own Effect:
   - `ally` and `selected` are the unit of the loop (the same thing, two names).
   - `this` and `user` are still the owner of the effect.
   - `target` is still the target of the trigger, not the unit of the loop.
-- **Where each effect goes:** [Inflict](Inflict), [Reduce](Reduce), [Heal](Heal), [ExtraDamage](ExtraDamage), [Activate](Activate) and [Burst](Burst) go to the unit of the loop. [Gain](Gain) always goes to the owner: `For each attacked enemy: ... gain 2 Poise` gives the Poise to this unit. [Grant](Grant) gives the trigger to the unit of the loop. The [Power](Power)s still go to the skill in use.
+- **Where each effect goes:** [Inflict](Inflict), [Reduce](Reduce), [Heal](Heal), [ExtraDamage](ExtraDamage), [Activate](Activate) and [Burst](Burst) go to the unit of the loop. [Gain](Gain) always goes to the owner: `For each attacked enemy: ... gain 2 Poise` gives the Poise to this unit. [Grant](Grant) gives the trigger to the unit of the loop. The [Power](Power)s and [AttackWeight](AttackWeight) still go to the skill in use.
 - **"give" instead of "inflict".** An [Inflict](Inflict) inside a ForEach of allies (`all allies`, `other allies`, `ally targets`) reads **give** in the description: `For each ally: give 1 Protection`. With the other groups it reads **inflict**.
 - **`maxOccurs` counts only the units the content did something to.** If an [If](If) inside is false (or a [Chance](Chance) fails) for a unit, it doesn't count and the loop goes on to the next one. With `order="random" maxOccurs="1"`, if the content does nothing to the drawn unit, it tries the next one.
 - **`max-times`** is counted by the owner of the effect, per unit and per ForEach. The default `limit` is always `per turn`.

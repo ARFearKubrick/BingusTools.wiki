@@ -156,6 +156,12 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 |---|---|
 | [`<Retreat>`](Retreat) | The unit recovers from Stagger and leaves the field at the end of the turn, without dying, and comes back later (Battlefield Retreat). |
 
+### Targets
+
+| Element | What it does |
+|---|---|
+| [`<AttackWeight>`](AttackWeight) | Adds to the skill's Atk Weight (how many targets it hits). Only in combat: the targets are readjusted after its On Use and when its attack starts. |
+
 ### Coin targeting
 
 These go first in the `<Effect>`, before the `<When>`s.

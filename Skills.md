@@ -13,7 +13,7 @@ The **Skills** tab shows one skill at a time, as the game's skill panel does, an
 | 5 | **Coin power** (`+N`) and **the coins** | Double-click `+N` to change it. Double-click a coin: its `animation-id` and `unbreakable`. Right-click a coin: **Make Unbreakable** (or **Remove Unbreakable**), **Duplicate coin**, **Delete coin** (not the last one). The `+` after them adds a coin. Unbreakable coins are drawn red. |
 | 6 | **Name plate** | Double-click: rename it. Right-click: the skill's menu (below). |
 | 7 | **`xN`**: copies in the deck (`amount`) | Double-click. Empty removes it. |
-| 8 | **Details line** | `Off. Lv` / `Def. Lv` (`offense-mod` / `defense-mod`), `Atk Weight` (`attackWeight`), and the skill type, damage type and sin, each with a menu. Double-click each one. |
+| 8 | **Details line** | `Off. Lv` / `Def. Lv` (`offense-mod` / `defense-mod`), `Atk Weight` (`attackWeight`; an effect can change it in combat, see [AttackWeight](AttackWeight)), and the skill type, damage type and sin, each with a menu. Double-click each one. |
 | 9 | **The skill's effect** | Click to write it. See [Effects](Effects). |
 | 10 | **Each coin's effect** (`I Coin`, `II Coin`…) | Click to write it. The line also shows the coin's animation. |
 | 11 | **+ Skill extra** | Adds an extra skill to this one (see [Extra skills](#extra-skills)). |
@@ -53,5 +53,6 @@ An **extra skill** is not a card and not a defense: it only comes out through a 
 - [Effects](Effects): what to write in the effects of the skill and its coins.
 - [Use](Use): reusing coins and using other skills.
 - [Coin-Targeting](Coin-Targeting): which targets each coin hits.
+- [AttackWeight](AttackWeight): changing the Atk Weight with an effect.
 - [Images](Images): skill icons.
 - [Animator](Animator): the animations that `animation-id` and `win-anim` refer to.

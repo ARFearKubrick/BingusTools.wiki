@@ -107,4 +107,4 @@ An Unfocused skill whose last coin hits everybody:
 
 ## See also
 
-- [Effects](Effects) · [Skills](Skills) · [When](When) · [ForEach](ForEach) · [DamageBonus](DamageBonus)
+- [Effects](Effects) · [Skills](Skills) · [When](When) · [ForEach](ForEach) · [DamageBonus](DamageBonus) · [AttackWeight](AttackWeight)

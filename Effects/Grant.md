@@ -78,7 +78,7 @@ Less damage taken for a random ally, this turn:
 
 - **It runs as the unit that has it.** The combat fires it with that unit's own triggers, after its coin, its skill and its passives. With the state of that moment:
   - `target` is the target of **its** hit, and an [Inflict](Inflict) goes there (the description says "inflict", never "give").
-  - The skill is **its** skill: the [Power](Power)s go to it, and `skill pierce`... look at it.
+  - The skill is **its** skill: the [Power](Power)s and [AttackWeight](AttackWeight) go to it, and `skill pierce`... look at it.
   - [Gain](Gain), [Heal](Heal), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken) and [Speed](Speed) go to the unit that has it.
   - `this` / `user` are still the unit that **gave** the trigger, not the one that has it.
   - There is no unit of the loop inside: `ally` means nothing in a Grant (put the [If](If) on `ally` outside it, in the ForEach).
