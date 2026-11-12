@@ -23,7 +23,7 @@ It has no content. It doesn't work inside an `Always`.
 "Immediately after gaining this effect, remove Stagger Thresholds" (Changing Room, Haute Couture::Boutique du Rouge Ishmael), written on the skill that gives it:
 ```xml
 <When condition="On Use">
-    <Gain status="changing room" count="2"/>
+    <Gain status="changing room" count="true">2</Gain>
     <RemoveThreshold which="all" self="true"/>
 </When>
 ```

@@ -12,7 +12,7 @@
 | `max-times` | No | It fires at most this many times (1 or more) per period of `limit`, for each unit that has it. |
 | `limit` | No | Only with `max-times`: when the count goes back to 0. `per turn`, `per coin`, `per skill` or `per battle` (see [Limits](#limits-max-times-and-limit)). |
 
-**Content:** the effects, in the order they run: [Inflict](Inflict), [Gain](Gain), [Reduce](Reduce), [Heal](Heal), [ExtraDamage](ExtraDamage), [Get](Get), [Activate](Activate), [Burst](Burst), [Power](Power), [AttackWeight](AttackWeight), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), [Speed](Speed), [Use](Use), [PreventStagger](PreventStagger), [MinimumHP](MinimumHP), [NullifyDamage](NullifyDamage), [StaggerThreshold](StaggerThreshold), [RemoveThreshold](RemoveThreshold), [RecoverStagger](RecoverStagger), [Retreat](Retreat), [Field and Consume](Field), and the flow elements [If](If), [ForEach](ForEach), [Chance](Chance), [NextCoin](NextCoin) and [Grant](Grant).
+**Content:** the effects, in the order they run: [Inflict](Inflict), [Gain](Gain), [Reduce](Reduce), [Heal](Heal), [ExtraDamage](ExtraDamage), [Get](Get), [Activate](Activate), [Burst](Burst), [Power](Power), [AttackWeight](AttackWeight), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), [Speed](Speed), [Use](Use), [PreventStagger](PreventStagger), [MinimumHP](MinimumHP), [NullifyDamage](NullifyDamage), [StaggerThreshold](StaggerThreshold), [RemoveThreshold](RemoveThreshold), [RecoverStagger](RecoverStagger), [Retreat](Retreat), [Discard](Discard), [Field and Consume](Field), and the flow elements [If](If), [ForEach](ForEach), [Chance](Chance), [NextCoin](NextCoin) and [Grant](Grant).
 
 ## Triggers
 
@@ -100,6 +100,15 @@ See [Retreat](Retreat).
 | `On Ally Substitute` | At the start of the turn in which **another** ally enters from the reserve: the other allies (field and support), with the **entering ally** as the target. |
 | `On Return` | At the start of the turn in which the unit comes back after retreating, before `Turn Start`. Its statuses with `retreat="keep"` are back by then. |
 | `On Ally Return` | At the start of the turn in which **another** ally comes back after retreating, with that ally as the target. |
+
+### Discard
+
+See [Discard](Discard). In both, `discarded rank` is the rank (1-3) of the discarded skill.
+
+| Trigger | When it fires |
+|---|---|
+| `On Discard` | When the unit discards a skill with `<Discard>`, once per card, right then: the Effect of the **discarded** skill ("If this Skill is Discarded", the only thing a discarded skill does), then its passives, custom statuses and granted triggers ("When Discarding a Skill"). No target. Not in a coin. |
+| `On Ally Discard` | When **another** ally discards a skill: the passives, custom statuses and granted triggers of the other living allies (field and support), with the **discarding ally** as the target. "When other allies Discard a Skill". Not in a skill or a coin. |
 
 ### Field statuses
 
@@ -222,9 +231,9 @@ The description ends with `(once per turn)`, `(once per coin)`... with `max-time
 
 - `condition` is required, and must be written exactly as in the tables (capitals and spaces). A typo fails to load:
   `The 'condition' attribute is invalid - The value 'On Hti' is invalid according to its datatype 'http://bingus/schemas/code:whenEnum' - The Enumeration constraint failed.`
-- **Where the effects come from.** When a trigger of a skill fires, it runs, in this order: the coin's `When`s (for the coin triggers), the skill's own Effect, the active passives of its unit, its custom statuses and what was given to it with [Grant](Grant). Unit triggers (`Before Getting Hit`, `On Ally Death`, `On Ally Kill`, `On Ally Status Damage`, `On Ally Consume`, `Ally Attack End`, `Enemy Attack End`) run only passives, custom statuses and granted triggers. Turn triggers (`Turn Start`, `Combat Start`, `Turn End`) run on every living unit on the field and in support, with no target.
+- **Where the effects come from.** When a trigger of a skill fires, it runs, in this order: the coin's `When`s (for the coin triggers), the skill's own Effect, the active passives of its unit, its custom statuses and what was given to it with [Grant](Grant). Unit triggers (`Before Getting Hit`, `On Ally Death`, `On Ally Kill`, `On Ally Status Damage`, `On Ally Consume`, `On Ally Discard`, `Ally Attack End`, `Enemy Attack End`) run only passives, custom statuses and granted triggers; `On Discard`, the discarded skill's own Effect first and then those. Turn triggers (`Turn Start`, `Combat Start`, `Turn End`) run on every living unit on the field and in support, with no target.
 - Several `When`s with the same `condition` in one Effect all run, one after the other.
-- **What `target` is** depends on the trigger: the unit being hit in the hit triggers, the attacker in `Before Getting Hit` and `Enemy Attack End`, the fallen ally in `On Ally Death`, the dead enemy in `On Ally Kill`, the ally that took the damage or consumed in `On Ally Status Damage` and `On Ally Consume`, the enemy attacked in `On Assist Attack End` and `On Assist Attack Fail`. In `Turn Start`, `Combat Start` and `Turn End` there is no target: an [Inflict](Inflict) outside a [ForEach](ForEach) does nothing.
+- **What `target` is** depends on the trigger: the unit being hit in the hit triggers, the attacker in `Before Getting Hit` and `Enemy Attack End`, the fallen ally in `On Ally Death`, the dead enemy in `On Ally Kill`, the ally that took the damage or consumed in `On Ally Status Damage` and `On Ally Consume`, the enemy attacked in `On Assist Attack End` and `On Assist Attack Fail`, the discarding ally in `On Ally Discard`. In `Turn Start`, `Combat Start`, `Turn End` and `On Discard` there is no target: an [Inflict](Inflict) outside a [ForEach](ForEach) does nothing.
 - **`max-times` only counts when the `When` did something.** An [If](If) that is false or a [Chance](Chance) that fails does not use up a time, so the limit can be shared between the branches of an `If`.
 - `or` takes trigger names separated by `|`, and they share the `max-times` (there is one count for the whole `When`). The description joins the tags: `[Clash Win] or [Clash Lose] or [On Evade] Heal 3 SP`.
 - **What fails to load:**

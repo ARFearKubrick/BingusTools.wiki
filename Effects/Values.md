@@ -69,6 +69,7 @@ A value is one of these:
 | `clash count` | The clash rounds of the skill in use: during the clash, the current round; when attacking afterwards, how many it had; unopposed, 0. |
 | `clash won` | 1 while the skill in use attacks after winning its clash, 0 otherwise. |
 | `stagger by damage` | Only in `When Staggered` ([When](When)): 1 if damage staggered the unit (a hit or an effect's damage), 0 if a raised threshold did (Tremor Burst, a winning Clashable Guard, [StaggerThreshold](StaggerThreshold)). |
+| `discarded rank` | Only in `On Discard` and `On Ally Discard` ([Discard](Discard)): the rank (1-3) of the discarded skill. `<Gain status="damage up">discarded rank</Gain>` reads "gain Damage Up equal to the Discarded Skill Rank". |
 | `unopposed` | 1 while the skill in use attacks without a clash, 0 otherwise. |
 | `skill pierce`, `skill slash`, `skill blunt` | 1 if the skill in use is of that attack type, 0 otherwise. |
 | `alive allies` | Living units on the field on this unit's side, itself included. |
@@ -227,6 +228,7 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 | `damage dealt` | The damage of the hit being resolved (including what the Shield stopped and the overkill). Valid in `On Hit`, `Heads Hit`, `Tails Hit`, `Hit after Clash Win`, the `On Crit`s and `On Kill`; 0 outside a hit. |
 | `win rate` | The clash win rate of the skill in use, 0-100: the chance to win the first roll, without ties, the same the player sees on the card (no passives or effects). Calculated when the clash starts, before `Before Use`; 0 outside a clash. With `is`, a word: `is="favored or above"` (see [If](If#values-of-is)). |
 | `field status` | The sum of the values of the [field statuses](Field) in `status="..."` (`status="bloodfeast"`); 0 if they aren't active. `more-than="0"` reads "there is 1+ Buffet on the field". |
+| `discarded rank` | Only in `On Discard` and `On Ally Discard` ([Discard](Discard)): the rank (1-3) of the discarded skill. `more-than="this insight"`: "if the Discarded Skill Rank is higher than (Insight on self)". |
 | `trigger status` | Only in `On Ally Status Damage`, `On Ally Consume` ([When](When#field-statuses)), `On Assist Attack End` and `On Assist Attack Fail` ([Assist Attack](AssistAttack)): 1 if the status that fired it is one of `status="..."` (`status="bleed+burn"`, `status="exalted command"`), 0 if not. `equals="1"` reads "it comes from Bleed". |
 | `ally identity` | 1 if the unit of the [ForEach](ForEach) is the Identity named in `identity="..."` (not case-sensitive), 0 if not. `equals="1"` reads "if they are Full-Stop Office Fixer Heathcliff". |
 | `team identity` | 1 if an Identity named in `identity="..."` (not case-sensitive) is or was on the owner's team in this combat: field or support, alive or defeated. The owner itself counts. |

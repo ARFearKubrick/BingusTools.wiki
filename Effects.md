@@ -150,6 +150,7 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 | Element | What it does |
 |---|---|
 | [`<Use>`](Use) | Reuses a coin, or uses another skill (or the same one) as an extra attack, or instead of the current one. |
+| [`<Discard>`](Discard) | Deletes skills from the unit's dashboard (by rank, or the other card of the same slot); each one fires its `On Discard`. |
 
 ### Leaving the field
 
