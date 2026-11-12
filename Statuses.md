@@ -125,7 +125,7 @@ The attributes of `<Status>`, with the label the panel shows for each one:
 | `id` (**Id**, required) | What goes in `status="..."`, in lowercase: `nails`, `lunar memory`. It cannot be the id of a game status, or of another package's status defined in a different way. | — |
 | `name` (**Name**) | The name shown in descriptions, in the hover and in the text that pops up when it is inflicted (*"Nails + 2"*). | The id with capitals: `lunar memory` → *Lunar Memory* |
 | `icon` (with **Choose icon…**) | The path of its icon **inside the package**: `images/status/nails.png`. | `images/status/<id>.png` |
-| `kind` (**Kind**) | `neutral`, `positive` or `negative`. `target negatives` counts the negative ones. It also gives its colour in descriptions: red if negative, yellow if positive, brown if neutral. | `neutral` |
+| `kind` (**Kind**) | `neutral`, `positive` or `negative`. `target negatives` counts the negative ones. It also gives its colour in descriptions: red if negative, yellow if positive, brown if neutral. Orders and helpers that are not buffs or debuffs, like an [Assist Attack](AssistAttack) or a `hidden` status, should be `neutral`. | `neutral` |
 | `display` (**Numbers**) | Which numbers are shown next to the icon: `both`, `potency` or `count`. With `count`, an [Inflict](Inflict) or [Gain](Gain) without `potency`/`count` goes to the Count, and `target nails` reads the Count. | `both` |
 | `fill` (**Fills**) | What fills itself: `count` gives 1 Count when it gets Potency without Count; `potency`, the other way round; `both`, both things (like Bleed); `none`, nothing. | `none` |
 | `keep-at-zero` (**Stays at 0**) | Which number can reach 0 without the status being removed: `none`, `potency`, `count` or `both`. See [below](#keep-at-zero). | `none` |
@@ -239,6 +239,8 @@ A status that heals SP and fades by 1 Count every turn:
 See [Potency-and-Count](Potency-and-Count), [Values](Values) and [When](When).
 
 **An Assist Defense variant.** First in the `<Effect>`, before its `<When>`s, [`<AssistDefense skill="..." protect="source"/>`](AssistDefense) makes the status a variant of Assist Defense (like Lordsguard): the unit that has it takes the unopposed attacks on an ally (with `protect="source"`, only on the unit that inflicted it) and clashes them with that skill. Give it `unique="assist defense"` too.
+
+**An Assist Attack.** In the same place, [`<AssistAttack skill="..." at="..."/>`](AssistAttack) makes the status an Assist Attack (like Target Spotted or Exalted Command): when the unit that gave it ends its attack (or its skill, with `at="skill end"`), the unit that has it follows up with an Unopposed Attack with that skill, without using a card. Give it `kind="neutral"`: it is an order, not a buff.
 
 ## Validation
 

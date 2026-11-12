@@ -99,4 +99,4 @@ The Identity gives it to its allies with an [Inflict](Inflict), for example `<Fo
 
 ## See also
 
-- [Effects](Effects) · [Gain](Gain) · [Inflict](Inflict) · [When](When) · [Use](Use) · [Statuses](Statuses) · [Skills](Skills)
+- [Effects](Effects) · [Gain](Gain) · [Inflict](Inflict) · [When](When) · [Use](Use) · [Statuses](Statuses) · [Skills](Skills) · [Assist Attack](AssistAttack)

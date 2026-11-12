@@ -231,4 +231,4 @@ If a `replace` of the chosen skill would already happen against its target (from
 
 ## See also
 
-- [Effects](Effects) · [When](When) · [ForEach](ForEach) · [Skills](Skills) · [Passives](Passives) · [EGO](EGO) · [Statuses](Statuses)
+- [Effects](Effects) · [When](When) · [ForEach](ForEach) · [Skills](Skills) · [Passives](Passives) · [EGO](EGO) · [Statuses](Statuses) · [Assist Attack](AssistAttack)

@@ -100,6 +100,7 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 | [`<Burst>`](Burst) | Triggers a Burst (Tremor Burst by default). |
 | [`<Potency>` and `<Count>`](Potency-and-Count) | Only in a custom status: change that same status's Potency or Count. |
 | [`<AssistDefense/>`](AssistDefense) | Only in a custom status, first in its Effect: the status is a variant of Assist Defense (it takes the unopposed attacks on an ally and clashes them). With `skill="..."` on a Gain or Inflict, the skill Assist Defense uses. |
+| [`<AssistAttack/>`](AssistAttack) | Only in a custom status, first in its Effect: the status is an Assist Attack (when the unit that gave it ends its attack or skill, the holder follows up with an Unopposed Attack with one of its skills, without using a card). Its triggers are `On Assist Attack End` and `On Assist Attack Fail` ([When](When)). |
 
 ### HP, SP and resources
 

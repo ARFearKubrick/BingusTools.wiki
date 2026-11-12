@@ -38,6 +38,7 @@
 - [Burst](Burst)
 - [Potency and Count](Potency-and-Count)
 - [Assist Defense](AssistDefense)
+- [Assist Attack](AssistAttack)
 
 </details>
 

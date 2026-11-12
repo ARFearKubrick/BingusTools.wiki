@@ -58,6 +58,7 @@ A value is one of these:
 | `retreats` | How many times it has retreated in this combat ([Retreat](Retreat)). |
 | `away-turns` | The turns of its last absence from the field, in the reserve or retreated; 0 if it was never away. It keeps the value once back. |
 | `targeting` | Only in `where` and `order` of a [ForEach](ForEach): how many Skills of other units target it this turn. As a value, write `targeting <unit>`. |
+| `count:<status>`, `potency:<status>` | Only in `where` and `order` of a [ForEach](ForEach): the Count or the Potency of that status on the unit (0 if it doesn't have it): `count:unrelenting storm`. Unique statuses of that kind count too. As a value, write `<unit> <status> count` or `<unit> <status>` (see [above](#syntax)). |
 
 ### Battle values
 
@@ -226,7 +227,8 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 | `damage dealt` | The damage of the hit being resolved (including what the Shield stopped and the overkill). Valid in `On Hit`, `Heads Hit`, `Tails Hit`, `Hit after Clash Win`, the `On Crit`s and `On Kill`; 0 outside a hit. |
 | `win rate` | The clash win rate of the skill in use, 0-100: the chance to win the first roll, without ties, the same the player sees on the card (no passives or effects). Calculated when the clash starts, before `Before Use`; 0 outside a clash. With `is`, a word: `is="favored or above"` (see [If](If#values-of-is)). |
 | `field status` | The sum of the values of the [field statuses](Field) in `status="..."` (`status="bloodfeast"`); 0 if they aren't active. `more-than="0"` reads "there is 1+ Buffet on the field". |
-| `trigger status` | Only in `On Ally Status Damage` and `On Ally Consume` ([When](When#field-statuses)): 1 if the status that fired it is one of `status="..."` (`status="bleed+burn"`), 0 if not. `equals="1"` reads "it comes from Bleed". |
+| `trigger status` | Only in `On Ally Status Damage`, `On Ally Consume` ([When](When#field-statuses)), `On Assist Attack End` and `On Assist Attack Fail` ([Assist Attack](AssistAttack)): 1 if the status that fired it is one of `status="..."` (`status="bleed+burn"`, `status="exalted command"`), 0 if not. `equals="1"` reads "it comes from Bleed". |
+| `ally identity` | 1 if the unit of the [ForEach](ForEach) is the Identity named in `identity="..."` (not case-sensitive), 0 if not. `equals="1"` reads "if they are Full-Stop Office Fixer Heathcliff". |
 | `team identity` | 1 if an Identity named in `identity="..."` (not case-sensitive) is or was on the owner's team in this combat: field or support, alive or defeated. The owner itself counts. |
 | `status potency` | **Only in the Effect of a custom status:** the Potency of that status on its holder. Shown as X. |
 | `status count` | **Only in the Effect of a custom status:** the Count of that status on its holder. Shown as Y. |
@@ -250,4 +252,4 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 
 ## See also
 
-- [Effects](Effects) · [If](If) · [ForEach](ForEach) · [Inflict](Inflict) · [Heal](Heal) · [Power](Power) · [Statuses](Statuses) · [Potency-and-Count](Potency-and-Count)
+- [Effects](Effects) · [If](If) · [ForEach](ForEach) · [Inflict](Inflict) · [Heal](Heal) · [Power](Power) · [Statuses](Statuses) · [Potency-and-Count](Potency-and-Count) · [Assist Attack](AssistAttack)

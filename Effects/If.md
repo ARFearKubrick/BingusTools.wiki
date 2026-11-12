@@ -23,7 +23,7 @@
 | `status` | With `... status` | With `condition="target status"`, `user status` or `ally status`: the status ids to add up, separated by `+` (`bleed`, `burn+sinking`). |
 | `count` | No | `true`: with `... status`, compare the Count instead of the Potency. |
 | `trait` | With `... trait` | With `condition="target trait"`, `user trait` or `ally trait`: the `<Trait>` to look for, not case-sensitive (`The Middle`). |
-| `identity` | With `team identity` | The name of the Identity to look for on this unit's team, not case-sensitive (`LCB Sinner Faust`). |
+| `identity` | With `team identity` or `ally identity` | The name of the Identity to look for, not case-sensitive (`LCB Sinner Faust`): on this unit's team (`team identity`), or as the unit of the [ForEach](ForEach) (`ally identity`). |
 | `is` | No | A comparison in words: the lowest or highest of a group, an Absolute Resonance, or a win-rate word (see below). |
 
 You need **at least one** of `more-than`, `less-than`, `equals` and `is`. With several, **all** of them must hold.
@@ -204,6 +204,18 @@ A trait, inside a [ForEach](ForEach), on a passive:
 ```
 **In game:** Combat Start: For each other ally: if they are The Middle, give 1 Damage Up
 
+An Identity, inside a [ForEach](ForEach) (Full-Stop Office Rep Hong Lu). With `other allies` (the allies alive on the field) it means "If Full-Stop Office Fixer Heathcliff is on the field":
+```xml
+<When condition="On Use">
+    <ForEach group="other allies" maxOccurs="1">
+        <If condition="ally identity" identity="Full-Stop Office Fixer Heathcliff" equals="1">
+            <Then><Chance percent="highest resonance * 25"><Inflict status="target spotted">1</Inflict></Chance></Then>
+        </If>
+    </ForEach>
+</When>
+```
+**In game:** [On Use] For up to 1 other ally: if they are Full-Stop Office Fixer Heathcliff, every Reson. of the highest Reson. adds 25% chance to give 1 Target Spotted
+
 An Identity on the team, on a passive:
 ```xml
 <When condition="Combat Start">
@@ -228,7 +240,7 @@ An Identity on the team, on a passive:
 - **What fails to load:**
   - No comparison: `<If condition="target sp"> has nothing to compare against: set more-than, less-than, equals or is.`
   - `... status` without `status`: `<If condition="target status"> needs status="..." with the statuses to add up, e.g. status="burn+sinking".`
-  - `... trait` without `trait`: `<If condition="user trait"> needs trait="...": the trait it looks for, e.g. trait="The Middle".` (the same for `team identity` without `identity`).
+  - `... trait` without `trait`: `<If condition="user trait"> needs trait="...": the trait it looks for, e.g. trait="The Middle".` (the same for `team identity` without `identity`). `ally identity` without `identity`: `<If condition="ally identity"> needs identity="...": the name of the identity.`
   - A win-rate word with another condition: `is="favored" only works with condition="win rate".`
   - `absolute` with another condition: `is="absolute" only works with condition="highest resonance".`
   - `min`/`max` with `highest resonance`: `is="max allies" does not apply to highest resonance: use is="absolute".`
