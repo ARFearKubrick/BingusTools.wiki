@@ -78,6 +78,7 @@ The Animator uses the same language as the editor. **View → English (reopens)*
 - **Skills (all their coins):** `s3` plays `s3c1`, `s3c2`, `s3c3` in a row, each one starting where the last one ended, as in combat. This is the best way to work.
 - **Coins**, one by one.
 - **Clash win (win-anim):** the coin-like animations that are not called `s<skill>c<coin>`. Their damage numbers take the sin and attack type of the skill whose `win-anim` names them.
+- **Variants (ReplaceAnim)** (only if the ID has any): the variants of the coins and the clash win animations (`s1c1_dullahan`, `s4win_dullahan`), used by a [ReplaceAnim](ReplaceAnim): each skill with all its coins (`s1_dullahan`), and each one. Their damage numbers take the sin and attack type of their coin's skill. The idle of a variant (`idle_dullahan`) isn't shown: the list shows the `idle`.
 - **Poses and groups** (`attack`, `clash`, `guard`…), shown for 0.6 s, as combat does.
 
 ### Problems
@@ -167,7 +168,7 @@ Each Identity page on the [wiki](https://limbuscompany.wiki.gg) has one gif per 
 
 ### Coins
 
-- **New coin** (under the list) asks for a name: `s<skill>c<coin>` (`s2c3`) or `s<skill>win` (a clash win animation; then set it as the skill's `win-anim` in the editor, see [Skills](Skills)).
+- **New coin** (under the list) asks for a name: `s<skill>c<coin>` (`s2c3`) or `s<skill>win` (a clash win animation; then set it as the skill's `win-anim` in the editor, see [Skills](Skills)), or one of them with `_<variant>` (`s2c3_dullahan`, for a [ReplaceAnim](ReplaceAnim)).
 - **Delete coin** deletes the chosen one.
 - **Undo / Redo:** Ctrl+Z / Ctrl+Y. **Save:** Ctrl+S.
 

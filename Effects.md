@@ -164,6 +164,12 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 | [`<Field>`](Field) | Activates or deactivates a field status (a value of the field both sides share, like Bloodfeast), or adds to it. |
 | [`<Consume>`](Field) | Consumes up to an amount of a field status: `<Then>` with `consumed` if it took anything, `<Else>` if not. |
 
+### Animations
+
+| Element | What it does |
+|---|---|
+| [`<ReplaceAnim>`](ReplaceAnim) | While its `Always` is on, the unit uses other animations of its `sprites.json`: one for another (`from`, `to`), or every animation as its `_<variant>` (mounted on Dullahan...). No text in the description. |
+
 ### Targets
 
 | Element | What it does |

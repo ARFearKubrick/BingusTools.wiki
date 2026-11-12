@@ -101,3 +101,10 @@
 - [Field and Consume](Field)
 
 </details>
+
+<details>
+<summary><b>Animations</b></summary>
+
+- [ReplaceAnim](ReplaceAnim)
+
+</details>
