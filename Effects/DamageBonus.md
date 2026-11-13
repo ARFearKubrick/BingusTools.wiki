@@ -141,4 +141,4 @@ Other conditions read normally: "If this unit's Speed is higher than the target'
 
 ## See also
 
-- [Effects](Effects) · [Values](Values) · [When](When) · [If](If) · [Grant](Grant) · [NextCoin](NextCoin) · [ForEach](ForEach) · [DamageTaken](DamageTaken) · [Power](Power)
+- [Effects](Effects) · [Values](Values) · [When](When) · [If](If) · [Grant](Grant) · [NextCoin](NextCoin) · [ForEach](ForEach) · [DamageTaken](DamageTaken) · [Power](Power) · [Rival](Rival) (the opponent's)

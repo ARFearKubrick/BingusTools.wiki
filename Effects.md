@@ -126,6 +126,12 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 | [`<DamageTaken>`](DamageTaken) | +N % damage taken, while it is on (inside `Always`). |
 | [`<ExtraDamage>`](ExtraDamage) | Deals extra damage, pure or of a type and sin; it is not a hit. |
 
+### The opponent
+
+| Element | What it does |
+|---|---|
+| [`<Rival>`](Rival) | The Powers, `DamageBonus` and `DamageTaken` inside it go to the unit's opponent (whoever clashes with it, hits it or is hit by it), only inside `Always`: *"In a Clash, the opponent has Clash Power -2"*. |
+
 ### Stagger and minimum HP
 
 | Element | What it does |

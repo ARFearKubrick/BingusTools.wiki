@@ -59,4 +59,4 @@ Together with [DamageBonus](DamageBonus) (Indiscriminate Art, LCB Sinner Ryoshu)
 
 ## See also
 
-- [Effects](Effects) · [Values](Values) · [When](When) · [Grant](Grant) · [DamageBonus](DamageBonus) · [Statuses](Statuses) · [Passives](Passives)
+- [Effects](Effects) · [Values](Values) · [When](When) · [Grant](Grant) · [DamageBonus](DamageBonus) · [Rival](Rival) (the opponent's) · [Statuses](Statuses) · [Passives](Passives)

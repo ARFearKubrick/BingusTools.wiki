@@ -119,4 +119,4 @@ A negative amount, on a skill:
 
 ## See also
 
-- [Effects](Effects) · [Values](Values) · [When](When) · [If](If) · [NextCoin](NextCoin) · [Grant](Grant) · [DamageBonus](DamageBonus) · [AttackWeight](AttackWeight) (written the same way) · [Skills](Skills)
+- [Effects](Effects) · [Values](Values) · [When](When) · [If](If) · [NextCoin](NextCoin) · [Grant](Grant) · [DamageBonus](DamageBonus) · [AttackWeight](AttackWeight) (written the same way) · [Rival](Rival) (the opponent's power) · [Skills](Skills)

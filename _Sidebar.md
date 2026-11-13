@@ -57,6 +57,7 @@
 - [DamageBonus](DamageBonus)
 - [DamageTaken](DamageTaken)
 - [ExtraDamage](ExtraDamage)
+- [Rival](Rival)
 
 </details>
 

@@ -12,7 +12,7 @@
 | `max-times` | No | It fires at most this many times (1 or more) per period of `limit`, for each unit that has it. |
 | `limit` | No | Only with `max-times`: when the count goes back to 0. `per turn`, `per coin`, `per skill` or `per battle` (see [Limits](#limits-max-times-and-limit)). |
 
-**Content:** the effects, in the order they run: [Inflict](Inflict), [Gain](Gain), [Reduce](Reduce), [Heal](Heal), [ExtraDamage](ExtraDamage), [Get](Get), [Activate](Activate), [Burst](Burst), [Power](Power), [AttackWeight](AttackWeight), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), [Speed](Speed), [Use](Use), [PreventStagger](PreventStagger), [MinimumHP](MinimumHP), [NullifyDamage](NullifyDamage), [StaggerThreshold](StaggerThreshold), [RemoveThreshold](RemoveThreshold), [RecoverStagger](RecoverStagger), [Retreat](Retreat), [Discard](Discard), [Field and Consume](Field), and the flow elements [If](If), [ForEach](ForEach), [Chance](Chance), [NextCoin](NextCoin) and [Grant](Grant).
+**Content:** the effects, in the order they run: [Inflict](Inflict), [Gain](Gain), [Reduce](Reduce), [Heal](Heal), [ExtraDamage](ExtraDamage), [Get](Get), [Activate](Activate), [Burst](Burst), [Power](Power), [AttackWeight](AttackWeight), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), [Rival](Rival), [Speed](Speed), [Use](Use), [PreventStagger](PreventStagger), [MinimumHP](MinimumHP), [NullifyDamage](NullifyDamage), [StaggerThreshold](StaggerThreshold), [RemoveThreshold](RemoveThreshold), [RecoverStagger](RecoverStagger), [Retreat](Retreat), [Discard](Discard), [Field and Consume](Field), and the flow elements [If](If), [ForEach](ForEach), [Chance](Chance), [NextCoin](NextCoin) and [Grant](Grant).
 
 ## Triggers
 
@@ -201,7 +201,7 @@ On a coin, the same reads `[Attack End] or [Ally Attack End] Gain +1 Poise Count
 
 - **It is checked again at every check:** when the combat phase starts and **before every roll** of the unit (each clash round, the attack, a Guard or an Evade, and before each coin is tossed). In an attack there is one more check after each coin is tossed and before its hits, so a [DamageBonus](DamageBonus) can depend on `coin heads`.
 - **Before each check, what it did is undone,** and then it runs again. So it **never stacks**, and it stops as soon as its conditions stop holding.
-- **Only these are undone:** [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), the four [Power](Power)s (`CoinPower`, `BasePower`, `FinalPower`, `ClashPower`), [AttackWeight](AttackWeight), [Speed](Speed) (and `MinSpeed`/`MaxSpeed`) and [Grant](Grant). Anything else (a [Gain](Gain), an [Inflict](Inflict)...) loads, but runs again on every check without being undone: don't use it in an `Always`.
+- **Only these are undone:** [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), the four [Power](Power)s (`CoinPower`, `BasePower`, `FinalPower`, `ClashPower`), [AttackWeight](AttackWeight), [Speed](Speed) (and `MinSpeed`/`MaxSpeed`), [Rival](Rival) and [Grant](Grant). Anything else (a [Gain](Gain), an [Inflict](Inflict)...) loads, but runs again on every check without being undone: don't use it in an `Always`.
 - **On a skill**, it only counts while that skill is being used.
 - **On a coin**, it only counts while that coin is the current one: from the check before its toss until the end of its hits (on all its targets). Each coin counts on its own: two coins with `+30%` give `+30%` each, never `+60%`.
 - **On a passive**, while the passive is active. At Turn End all of them are switched off.
