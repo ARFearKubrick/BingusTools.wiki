@@ -135,6 +135,7 @@ The attributes of `<Status>`, with the label the panel shows for each one:
 | `color` (**Color**) | Hex colour (`#9ad0ff`) of the text that pops up when it is inflicted (*"Nails + 2"*). | White |
 | `hidden` (**Hidden**) | `true`: the game does not draw it, neither under the unit nor when it is inflicted, and it does not take a slot in the row of statuses. It still works in combat. | `false` |
 | `unique` (**Unique of**) | The status it is a unique version of: `unique="bleed"` makes it *Unique Bleed*. See [below](#unique). | None |
+| `variant` (**Variant**) | `true`: it is a variant of the status in **Unique of** (Tremor - Scorch, of `tremor`): it behaves as that status and takes what is done to it. See [below](#variants). | `false` |
 | `retreat` (**On Retreat**) | What happens to it when its holder retreats: `clear`, `keep` or `expire`. See [below](#retreat). | `clear` |
 | `field` (**Field**) | `true`: it is a field status, a value of the field that no unit holds. See [below](#field-statuses). | `false` |
 | `stores` (**Stores**) | Only with `field="true"`: what fills it: `bleed`, `burn` (the damage of that status) or `ally heal` (the healing of the allies); several with `+`. See [below](#field-statuses). | None |
@@ -197,6 +198,33 @@ In the hover, the first line of its explanation says *"Unique Bleed"*.
 
 A status cannot be unique of itself, and it cannot be unique of another unique status (they do not chain).
 
+With `variant="true"`, on the other hand, it does behave like the other one and takes what is done to it: see [Variants](#variants).
+
+### Variants
+
+`<Status id="tremor - scorch" unique="tremor" variant="true">`: Tremor - Scorch is a **variant of Tremor**, like Tremor - Reverb, Tremor - Chain or Tremor - Decay. In Limbus, it *"interacts the same way as normal Tremor does to effects that raise or reduce Tremor Potency/Count"*. On top of counting as Tremor when read (what `unique` does):
+- **It behaves as Tremor.** A [Tremor Burst](Burst) raises the Stagger Threshold by its Potency, and at Turn End it loses 1 Count.
+- **It takes what is done to Tremor** when the unit has no plain Tremor: [Inflict](Inflict), [Gain](Gain), [Reduce](Reduce) and [Burst](Burst) of `tremor` go to it.
+- **Its `<Effect>` only has what it adds:** usually an `On Tremor Burst` (see [When](When#tremor-burst)).
+- **It is given by converting** the unit's Tremor, with [`<Convert>`](Amplitude) (Amplitude Conversion) or [`<Entangle>`](Amplitude) (Amplitude Entanglement).
+
+Tremor - Scorch: *"On Tremor Burst, take Wrath damage equal to (Tremor + Burn) / 2, and lose 1 Burn Count"*:
+```xml
+<Status id="tremor - scorch" name="Tremor - Scorch" kind="negative" fill="both" unique="tremor" variant="true">
+    <Effect>
+        <When condition="On Tremor Burst">
+            <ExtraDamage sin="wrath">(target tremor + target burn) / 2</ExtraDamage>
+            <Reduce status="burn" count="true">1</Reduce>
+        </When>
+    </Effect>
+</Status>
+```
+**In game** (its explanation): [On Tremor Burst] Deal ((Tremor on target + Burn on target) / 2) extra Wrath damage (rounded down) and reduce Burn Count by 1
+
+In `On Tremor Burst`, the **target is the unit that has the status**: the `ExtraDamage` and the `Reduce` hit it, not the one that triggered the Burst. `target tremor` already counts the variant.
+
+**Tremor - Superposition** is a status of the game: [`<Entangle>`](Amplitude) gives it. It carries several variants at once, with one Potency and one Count, and does what all of them do. A Tremor Burst raises the threshold only once. At Turn End it loses 1 Count and turns back into plain Tremor.
+
 ## The status's Effect
 
 The `<Effect>` of a status works **like a passive of the unit that has it**, for as long as it has it:
@@ -256,6 +284,7 @@ The editor checks custom statuses with the rest of the Identity or E.G.O, and th
   - `<Potency>`, `<Count>`, `status potency` or `status count` outside a status: `<Count> only works in the <Effect> of a <Status> (Status.xsd): it changes that status.`
   - A field status with an Effect: `<Status id="bloodfeast" field="true"> can't have an <Effect>: no unit holds a field status.`
   - A unique field status: `<Status id="bloodfeast" field="true"> can't be unique.`
+  - A variant without **Unique of**, or of a status that is not of the game: `<Status id="tremor - scorch" variant="true"> needs unique="..." with a status of the game (unique="tremor"): it behaves as that one.`
   - `stores` without `field="true"`: `<Status id="bloodfeast" stores="bleed">: stores only works with field="true".`
   - Any error in its `<Effect>`, as in any other effect.
 

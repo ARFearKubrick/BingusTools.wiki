@@ -142,6 +142,16 @@ Statuses added up:
 ```
 **In game:** [On Hit] If target has Bleed, heal 3 HP
 
+"Doesn't have it" is `equals="0"` (Dawn Office Fixer Faust):
+```xml
+<When condition="On Hit">
+    <If condition="target status" status="tremor - scorch" equals="0">
+        <Then><Convert into="tremor - scorch"/></Then>
+    </If>
+</When>
+```
+**In game:** [On Hit] If target has no Tremor - Scorch, trigger Amplitude Conversion into Tremor - Scorch
+
 The Count of a status:
 ```xml
 <When condition="Coin Start">

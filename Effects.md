@@ -97,7 +97,9 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 | [`<Gain>`](Gain) | The owner gains a status (or loses it, with a negative amount). |
 | [`<Reduce>`](Reduce) | Reduces a status's Potency or Count on the target. |
 | [`<Activate>`](Activate) | Triggers a status's effect on the target, once or several times. |
-| [`<Burst>`](Burst) | Triggers a Burst (Tremor Burst by default). |
+| [`<Burst>`](Burst) | Triggers a Burst (Tremor Burst by default). Each Tremor Burst fires `On Tremor Burst` and `On Trigger Tremor Burst` ([When](When#tremor-burst)). |
+| [`<Convert>`](Amplitude) | Amplitude Conversion: the target's Tremor becomes a variant of Tremor (Tremor - Scorch...), with the same Potency and Count. |
+| [`<Entangle>`](Amplitude) | Amplitude Entanglement: the target's Tremor becomes Tremor - Superposition, which does what several variants do at once. |
 | [`<Potency>` and `<Count>`](Potency-and-Count) | Only in a custom status: change that same status's Potency or Count. |
 | [`<AssistDefense/>`](AssistDefense) | Only in a custom status, first in its Effect: the status is a variant of Assist Defense (it takes the unopposed attacks on an ally and clashes them). With `skill="..."` on a Gain or Inflict, the skill Assist Defense uses. |
 | [`<AssistAttack/>`](AssistAttack) | Only in a custom status, first in its Effect: the status is an Assist Attack (when the unit that gave it ends its attack or skill, the holder follows up with an Unopposed Attack with one of its skills, without using a card). Its triggers are `On Assist Attack End` and `On Assist Attack Fail` ([When](When)). |

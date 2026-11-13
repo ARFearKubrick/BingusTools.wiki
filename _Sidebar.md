@@ -36,6 +36,7 @@
 - [Reduce](Reduce)
 - [Activate](Activate)
 - [Burst](Burst)
+- [Convert and Entangle](Amplitude)
 - [Potency and Count](Potency-and-Count)
 - [Assist Defense](AssistDefense)
 - [Assist Attack](AssistAttack)
