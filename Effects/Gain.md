@@ -58,7 +58,7 @@ A calculated amount, with a cap:
     <Gain status="poise" count="true" value="highest resonance / 3" max="2"/>
 </When>
 ```
-**In game:** [On Use] Gain +(highest Resonance / 3) Poise Count (max 2; rounded down)
+**In game:** [On Use] Gain +1 Poise Count for every 3 highest Resonance (max 2)
 
 In a passive:
 ```xml

@@ -84,7 +84,7 @@ The reserve (Backup units) always goes first. Units that retreated wait in the *
 - **Not inside an `Always`**: it would mark the unit on every check. It fails to load.
 - **"!Retreat!" on the chosen card:** a `<Retreat>` of the unit itself (not inside a ForEach) in a skill, its Effect or its coins, shows "!Retreat!" above the card once that skill is chosen in a slot, while its `If`s allow it. The `If`s about the unit itself (its stats and statuses) and about the teams (`turn`, `alive allies`, `backup allies`…) are checked at the start of the turn; the rest (the target, the coin, the clash, a [Chance](Chance)) can't be known yet and count as met.
 - **Values for it:** `retreats` (how many times the unit has retreated in this combat), `away-turns` (the turns of its last absence, in the reserve or retreated) and `backup allies` / `backup enemies` (the units waiting to enter). See [Values](Values).
-- **To change a status when the unit comes back,** do it inside the status, with `On Return`: a [Reduce](Reduce) goes to the targets, and `On Return` has none. Courier Trunk, halved rounding up: `<When condition="On Return" max-times="1" limit="per battle"><Count set="true">status count + 1 / 2</Count></When>` (see [Potency and Count](Potency-and-Count)).
+- **To change a status when the unit comes back,** do it inside the status, with `On Return`: a [Reduce](Reduce) goes to the targets, and `On Return` has none. Courier Trunk, halved rounding up: `<When condition="On Return" max-times="1" limit="per battle"><Count set="true">(status count + 1) / 2</Count></When>` (see [Potency and Count](Potency-and-Count)).
 - No encounter forbids retreating yet, and there is no forced Stagger: Retreat always recovers from Stagger.
 
 ## See also

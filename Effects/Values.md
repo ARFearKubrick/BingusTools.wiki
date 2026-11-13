@@ -26,7 +26,7 @@ A value is one of these:
 | `targeting <unit>` | `targeting this`, `targeting target`, `targeting ally` | How many Skills of **other** units target that unit this turn (main target or extra; each slot counts once; defenses count too). |
 | A battle value | `highest resonance`, `clash count`, `damage dealt` | A value that is not about a unit. See the [battle values](#battle-values). |
 | `status potency`, `status count` | `status count / 2` | **Only in the Effect of a custom status:** the Potency / Count of that status on its holder. The description shows them as X and Y. See [Statuses](Statuses). |
-| Any of the above, then `/ N`, `* N`, `+ N` or `- N` | `target sinking / 3`, `damage dealt * 30 / 100`, `turn + 1` | Arithmetic with a whole number N. **Spaces around the operator.** Division rounds down. Several operations run left to right. |
+| Several of the above joined with `+`, `-`, `*` and `/`, and parentheses | `target sinking / 3`, `turn + 1`, `this poise + target tremor`, `target tremor * target tremor count`, `(this poise + target tremor) / 6` | Arithmetic between numbers and values: two statuses of different units, the Potency and the Count of one status... **Spaces around the operator.** `*` and `/` go before `+` and `-`; use parentheses for anything else. Division rounds down. See [Arithmetic](#arithmetic). |
 
 ### Units
 
@@ -97,13 +97,29 @@ A number:
 ```
 **In game:** [On Hit] Inflict 2 Sinking
 
-A status on the target, divided, with a cap:
+A status on the target, divided, with a cap (`x / N` reads "for every N"):
 ```xml
 <When condition="On Hit">
     <Inflict status="burn" value="target sinking / 3" max="5"/>
 </When>
 ```
-**In game:** [On Hit] Inflict (Sinking on target / 3) Burn (max 5; rounded down)
+**In game:** [On Hit] Inflict 1 Burn for every 3 Sinking on target (max 5)
+
+Two statuses of different units, added up (Sparking Spear, Wedge Office Rep Outis):
+```xml
+<When condition="On Use">
+    <CoinPower max="2">(this poise + target tremor) / 6</CoinPower>
+</When>
+```
+**In game:** [On Use] Coin Power +1 for every 6 (Poise on self + Tremor on target) (max 2)
+
+The Potency times the Count of one status (Transpierce, Wedge Office Rep Outis):
+```xml
+<When condition="Always" label="On Use">
+    <DamageBonus max="100">target tremor * target tremor count</DamageBonus>
+</When>
+```
+**In game:** [On Use] Deal +(Tremor on target x Tremor Count on target)% damage (max 100)
 
 The Count of a status:
 ```xml
@@ -234,13 +250,21 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 | `team identity` | 1 if an Identity named in `identity="..."` (not case-sensitive) is or was on the owner's team in this combat: field or support, alive or defeated. The owner itself counts. |
 | `status potency` | **Only in the Effect of a custom status:** the Potency of that status on its holder. Shown as X. |
 | `status count` | **Only in the Effect of a custom status:** the Count of that status on its holder. Shown as Y. |
+| `value` | Any [value](#syntax), the one in `value="..."`, an expression too: `<If condition="value" value="this poise + target tremor" more-than="5">` reads "At 6+ (Poise on self + Tremor on target)". See [If](If#any-value-conditionvalue). |
+
+## Arithmetic
+
+- Both sides of an operator can be any value: `this hp-prev - this hp` (the HP lost this turn), `this poise + target tremor`, `target tremor * target tremor count`.
+- Parentheses group: `(this poise + target tremor) / 6`, `this poise * (target tremor - 3)`.
+- **` - ` inside a status name:** ` - ` is a subtraction only if what follows can start a value (a number, `(`, `this`, `user`, `target`, `ally`, `selected`, `field`, `targeting`, `consumed`, `status` or a battle value). Otherwise it is part of the name: `target tremor - decay` is a status called `tremor - decay`, and `target tremor - decay - 1` is that status minus 1.
+- Dividing by a value that turns out 0 gives 0; dividing by the number `0` fails to load.
+- **How the description reads it:** `x / N` (x not a number, a division nor something times a number) reads "+1 for every N x" in the Powers, [AttackWeight](AttackWeight), [Speed](Speed), [Inflict](Inflict) and [Gain](Gain): `Coin Power +1 for every 6 (Poise on self + Tremor on target)`. `*` between two values reads `x`, as in the game: `Tremor on target x Tremor Count on target`. Anything else reads as written, between parentheses, with "rounded down" when there is a division.
 
 ## Details
 
 - **Spaces around the operator are required.** Without them, it isn't arithmetic: `target sinking/3` is read as a status called `sinking/3`, which nobody has. It doesn't fail to load; the description gives it away: `[On Hit] Inflict (Sinking/3 on target) Burn`.
 - **A misspelled stat doesn't fail either:** anything after the unit that is not a stat is read as a status name. `this spd` is the Potency of a status called `spd` (0): `[On Hit] Inflict (Spd on self) Bleed`. Always read the description.
-- **The number after an operator must be a plain whole number.** `this hp-prev - this hp` is not "HP lost this turn": it is read as a status name too.
-- **Several operations run left to right:** `damage dealt * 30 / 100` is `(damage dealt * 30) / 100`.
+- **Precedence:** `*` and `/` go before `+` and `-`, and operations of the same level run left to right: `damage dealt * 30 / 100` is `(damage dealt * 30) / 100`, `this poise + target tremor * 2` is `this poise + (target tremor * 2)`. To halve rounding up, `(status count + 1) / 2`: without the parentheses it is `status count + 0`.
 - **A unit that isn't there** (`target` at `Turn End`, `ally` outside a ForEach) makes the effect do nothing, and an [If](If) comparison false.
 - A status value also adds up the **unique** statuses of that kind: with `unique="bleed"`, `target bleed` counts Nails too (see [Statuses](Statuses)).
 - `sp-prev` and `hp-prev` are not in the condition list; use them on the right side: `<If condition="user hp" less-than="user hp-prev">`.
@@ -248,6 +272,8 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 - **What fails to load:**
   - An unknown unit: `Unknown unit 'enemy': use this, user, target, ally or selected.`
   - A division by 0: `'target sinking / 0' divides by 0.`
+  - A badly written expression: `The value 'this poise + 2 +' is missing a value at the end.`, `The value '(this poise + 2' has a '(' without its ')'.`
+  - `condition="value"` without `value`: `<If condition="value"> needs value="...": the value it compares, e.g. value="this poise + target tremor".`
   - No amount: `<Inflict status="bleed"> has no amount: write it as content or in value="...".`
   - `status potency` / `status count` outside a custom status: `'status potency' only works in the <Effect> of a <Status> (Status.xsd).`
   - A `condition` that is not in the list (`this speed`, `target sinking`, `user sp-prev`...): `The 'condition' attribute is invalid - The value 'this speed' is invalid according to its datatype 'http://bingus/schemas/code:conditions' - The Enumeration constraint failed.`

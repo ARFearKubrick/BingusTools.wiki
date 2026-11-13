@@ -17,7 +17,8 @@
 | Attribute | Required | Meaning |
 |---|---|---|
 | `condition` | Yes | The left side of the comparison: what is checked (`target sp`, `user hp%`, `target status`, `clash won`...). One of the values of the [condition table](Values#condition-values). |
-| `more-than` | No | True if `condition` is greater than this [value](Values): a number (`9`) or an expression (`this maxhp`, `this hp / 2`). |
+| `value` | With `value` | With `condition="value"`: the [value](Values) to compare, any expression (`this poise + target tremor`, `target tremor * target tremor count`). See [below](#any-value-conditionvalue). |
+| `more-than` | No | True if `condition` is greater than this [value](Values): a number (`9`) or an expression (`this maxhp`, `this hp / 2`, `this poise + this poise count`). |
 | `less-than` | No | True if `condition` is lower than this [value](Values). |
 | `equals` | No | True if `condition` is exactly this whole number. Yes/no conditions are 1 or 0: `equals="1"` is "yes", `equals="0"` is "no". |
 | `status` | With `... status` | With `condition="target status"`, `user status` or `ally status`: the status ids to add up, separated by `+` (`bleed`, `burn+sinking`). |
@@ -54,6 +55,15 @@ They go in that order: `<Then>`, then `<ElseIf>`, then `<Else>`.
 | `dominating` | Dominating (above 90%). | Only `win rate` |
 | `struggling or above` / `neutral or above` / `favored or above` | That word or a better one. | Only `win rate` |
 | `struggling or below` / `neutral or below` / `favored or below` | That word or a worse one. | Only `win rate` |
+
+### Any value: `condition="value"`
+
+The left side can be any [value](Values), written in `value="..."`: two statuses of different units, the Potency times the Count of one status, a division... Without `value`, with `is`, or with `value` on another condition, it fails to load.
+
+| XML | In game |
+|---|---|
+| `<If condition="value" value="this poise + target tremor" more-than="5">` with only a `<Then>` | At 6+ (Poise on self + Tremor on target), ... |
+| `less-than="10"`, `equals="3"`, a `more-than` that is not a number, or with an `<Else>` | If (Tremor on target x Tremor Count on target) is less than 10, ... / is exactly 3 / is higher than (...) |
 
 ## Examples
 
@@ -225,6 +235,26 @@ An Identity on the team, on a passive:
 </When>
 ```
 **In game:** Combat Start: If LCB Sinner Faust is either defeated or participating in the Encounter, gain 2 Protection
+
+Two statuses of different units (High-speed Stabbing, Wedge Office Rep Outis):
+```xml
+<When condition="On Use">
+    <If condition="value" value="this poise + target tremor" more-than="5">
+        <Then><CoinPower>1</CoinPower></Then>
+    </If>
+</When>
+```
+**In game:** [On Use] At 6+ (Poise on self + Tremor on target), Coin Power +1
+
+The Potency times the Count of one status:
+```xml
+<When condition="On Use">
+    <If condition="value" value="target tremor * target tremor count" less-than="10">
+        <Then><CoinPower>1</CoinPower></Then>
+    </If>
+</When>
+```
+**In game:** [On Use] If (Tremor on target x Tremor Count on target) is less than 10, Coin Power +1
 
 ## Details
 

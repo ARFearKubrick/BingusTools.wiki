@@ -38,7 +38,7 @@ Atk Weight from a status, capped (as in Memorial Procession, Wild Hunt Heathclif
     <AttackWeight max="2">this poise / 4</AttackWeight>
 </When>
 ```
-**In game:** [On Use] Atk Weight +(Poise on self / 4) (max 2; rounded down)
+**In game:** [On Use] Atk Weight +1 for every 4 Poise on self (max 2)
 
 With 3 Poise it hits only its main target; with 4, one more; with 8 or more, two more.
 

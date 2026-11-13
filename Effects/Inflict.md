@@ -83,7 +83,7 @@ A calculated amount, with a cap:
     <Inflict status="burn" value="target sinking / 3" max="5"/>
 </When>
 ```
-**In game:** [On Hit] Inflict (Sinking on target / 3) Burn (max 5; rounded down)
+**In game:** [On Hit] Inflict 1 Burn for every 3 Sinking on target (max 5)
 
 Inside a [ForEach](ForEach) of allies, it reads "give":
 ```xml

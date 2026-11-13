@@ -160,7 +160,7 @@ When its holder [retreats](Retreat), the status stays still while the unit is aw
 
 Of the next-turn statuses, only the `keep` ones stay when the unit retreats. With `keep` or `expire`, the generated description ends with the game's sentence (*"Does not expire upon Retreat; it is stored instead"*, *"Expires upon Retreat"*); a hand-written `<Description>` doesn't get it.
 
-To change it when the unit comes back, use `On Return` in its own Effect: `<When condition="On Return" max-times="1" limit="per battle"><Count set="true">status count + 1 / 2</Count></When>` halves its Count, rounding up.
+To change it when the unit comes back, use `On Return` in its own Effect: `<When condition="On Return" max-times="1" limit="per battle"><Count set="true">(status count + 1) / 2</Count></When>` halves its Count, rounding up.
 
 ### Field statuses
 

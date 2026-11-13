@@ -71,7 +71,7 @@ An amount calculated from the target that was hit:
     </NextCoin>
 </When>
 ```
-**In game:** [On Hit] Next Coin has +(Sinking on target / 3) Power (rounded down)
+**In game:** [On Hit] Next Coin has +1 Power for every 3 Sinking on target
 
 ## Details
 
