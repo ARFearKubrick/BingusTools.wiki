@@ -12,6 +12,8 @@ Inflicts a status on the target: Bleed, Sinking, Fragile... It can add to its Po
 | `count` | No | `true`: the amount goes to the Count. |
 | `value` | No | The amount, if you don't write it as content. If both are there, `value` wins. |
 | `max` | No | The amount never goes above this number. |
+| `max-per-target` | No | The most this Inflict gives **in total to each unit** per turn (or per `limit`): *"(max 5 Defense Level Down per enemy per turn)"*. When it would go over, it gives only what is left; at the cap, nothing. |
+| `limit` | No | Only with `max-per-target`: when the count goes back to 0. `per turn` (default), `per coin`, `per skill` or `per battle`, as in [When](When#limits-max-times-and-limit). |
 | `turns` | No | How many turns the status lasts: `1` = this turn, `2` = this turn and the next one... |
 | `next-turn` | No | `true`: the status is not applied now, but at the start of the next turn. |
 | `skill` | No | Only with an Assist Defense status (`assist defense`, or a custom one with `<AssistDefense>`): the `name` of a skill of this Identity, a Clashable Guard or Counter, that the holder clashes with when it helps an ally. See [Assist Defense](AssistDefense). |
@@ -95,6 +97,14 @@ Inside a [ForEach](ForEach) of allies, it reads "give":
 ```
 **In game** (in a passive): Combat Start: For a random other ally: give 1 Damage Up
 
+A cap per enemy and per turn (In Times Like These..., Molar Office Fixer Yi Sang):
+```xml
+<When condition="On Trigger Tremor Burst">
+    <Inflict status="defense level down" value="threshold raised / 4" max-per-target="5"/>
+</When>
+```
+**In game** (in a passive): On Trigger Tremor Burst: Inflict 1 Defense Level Down for every 4 Stagger Threshold raised (max 5 Defense Level Down per enemy per turn)
+
 ## Details
 
 - **Who gets it:** the target of the trigger (on a hit, the unit hit). Inside a [ForEach](ForEach), the unit of the loop. To give a status to yourself, use [Gain](Gain).
@@ -107,6 +117,12 @@ Inside a [ForEach](ForEach) of allies, it reads "give":
 - **Filling the other number:** the main statuses (Sinking, Rupture, Bleed, Poise, Tremor, Burn) never stay at 0 in one of their numbers. Inflicting only Count on a unit without the status leaves 1 Potency, and only Potency leaves 1 Count, as in Limbus. All the Inflicts of the same trigger are added up before this happens, so `1` Potency and `1` Count on the same hit leave 1/1, not 1/2.
 - **Caps:** a status never goes below 0 or above its maximum (99 for the game's statuses).
 - **`max`** caps the amount of this Inflict, not the total the target ends up with.
+- **`max-per-target`** caps what this Inflict has given to each unit during the period, adding up every time it ran: three Tremor Bursts that would give 2 each give 2, 2 and 1 with `max-per-target="5"`.
+  - Each unit has its own count: on an area skill, every enemy can get the whole cap.
+  - The count belongs to the unit that owns the effect and to **this** `<Inflict>`. The same Inflict written on two coins is two Inflicts, each with its own cap.
+  - With `next-turn`, what it gives this turn counts, even if it is applied next turn.
+  - It can go together with `max`: `max` caps each time, `max-per-target` the total.
+  - In text, `per enemy`; when it gives to allies, `per ally`. The period reads `per turn`, `per coin`...
 - **`turns`:** at the end of each turn, 1 is taken away; at 0 the status goes away. If the status already had a duration, the longest one stays. Statuses like Fragile, Protection, Paralyze, Haste, Bind or Damage Up already last only the turn they are given (with `next-turn`, the next one).
 - **`next-turn`:** the status waits under the unit (drawn darker) and is applied when the next turn starts, before speed is rolled. With `turns`, the duration counts from that turn: `next-turn="true" turns="1"` lasts only the next turn.
 - **`random`:** one roll each time it runs; if it reaches several units at once, they all get the same status. On an On Hit it runs once per hit, and inside a [ForEach](ForEach), once per unit, so each one rolls its own. The Potency/Count rule is the one of the status that comes out.
@@ -116,6 +132,9 @@ Inside a [ForEach](ForEach) of allies, it reads "give":
   - No amount: `<Inflict status="bleed"> has no amount: write it as content or in value="...".`
   - A list without `random`: `<Inflict status="bleed|sinking"> needs random="true" to pick one of them.`
   - `random` with only one status: `<Inflict random="true" status="bleed"> needs 2 statuses or more, separated by "|".`
+  - `limit` without `max-per-target`: `<Inflict status="burn" limit="per coin"> needs max-per-target="...".`
+  - `max-per-target` below 1: `<Inflict max-per-target="0"> must be 1 or more.`
+  - `max-per-target` inside an `Always`: `<Inflict max-per-target> does not work inside an Always: it is checked again and again.`
   - `skill` with a status that is not an Assist Defense, with `random`, in an E.G.O, or naming a skill that doesn't exist or is not a Clashable Guard or Counter (see [Assist Defense](AssistDefense)).
 - **Assist Defense:** with `skill`, the unit it reaches helps its allies with a copy of that skill of yours: `<Inflict status="assist defense" skill="Guardian">1</Inflict>`. See [Assist Defense](AssistDefense).
 - Status ids are not checked: a misspelled id (`bleeed`) loads and inflicts a status that does nothing. Use the editor's suggestions in `status`.
