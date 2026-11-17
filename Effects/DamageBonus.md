@@ -7,6 +7,7 @@ The unit deals N% more damage with its hits (with a negative number, less) while
 | Attribute | Required | Meaning |
 |---|---|---|
 | `max` | No | The amount never goes above this number. |
+| `min` | No | The amount never goes below this number: "Coin Power +(3 / # of Coins, minimum 1)" is `<CoinPower min="1">3 / skill coins</CoinPower>`. With `max` too, first the minimum, then the maximum. |
 
 **Content:** the percentage, a [value](Values): a number (`10`, `-50`) or an expression (`target bleed * 5`). Required.
 
@@ -43,6 +44,16 @@ Only with Heads, on a coin:
 </When>
 ```
 **In game:** Deal +15% damage with Heads Coins
+
+Only on Critical Hits (Acupuncture, Blade Lineage Mentor Meursault):
+```xml
+<When condition="Always">
+    <If condition="coin crit" equals="1">
+        <Then><DamageBonus>60</DamageBonus></Then>
+    </If>
+</When>
+```
+**In game:** Deal +60% damage on Critical Hit
 
 For an ally, from a support passive (Spite-driven, LCB Sinner Heathcliff):
 ```xml
@@ -108,6 +119,7 @@ The button is **not** offered when:
 - **In a passive's `Always`:** for every hit of the unit while the condition holds. It is checked at the start of combat and again before every roll.
 - **In a skill's `Always`:** only while that skill is in use. **In a coin's `Always`:** only during that coin, on all its hits. Two coins with +30% each give +30% each, not +60% on the second one.
 - **`coin heads` / `coin tails` work.** In an attack, there is one more check after the coin is flipped, before its hits.
+- **`coin crit` works.** When a coin of the attack turns out critical (at its first hit that lands), there is one more check before that hit's damage, so the bonus counts on it and on the rest of that coin's targets. Like in the game, it is a dynamic bonus (same as Damage Up), not a change to the +20% of the crit itself.
 - **In a `Clash Win`** (on the skill, or in a `<Grant condition="Clash Win">`): it counts on every hit of the skill that won, and ends with that skill. The amount is worked out once, when the clash is won.
 - **In a [NextCoin](NextCoin):** only on the hits of the unit's next coin ("Next Coin: deal +20% damage").
 - **It never adds up with itself** inside an `Always`: each check undoes it and does it again.
@@ -123,6 +135,7 @@ The button is **not** offered when:
 |---|---|
 | `target negatives` `more-than="0"` | Deal +10% damage to targets that have negative status effects |
 | `coin heads` `equals="1"` (or `coin tails`) | Deal +15% damage with Heads Coins |
+| `coin crit` `equals="1"` | Deal +60% damage on Critical Hit |
 | `skill pierce` `equals="1"` (or `slash`, `blunt`) | Deal +10% Pierce damage |
 | `clash won` `equals="1"` | Deal +10% damage in a won clash |
 | `target status` with a number | If target has 6+ Bleed, +20% Damage |

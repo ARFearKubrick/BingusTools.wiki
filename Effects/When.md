@@ -12,7 +12,7 @@
 | `max-times` | No | It fires at most this many times (1 or more) per period of `limit`, for each unit that has it. |
 | `limit` | No | Only with `max-times`: when the count goes back to 0. `per turn`, `per coin`, `per skill` or `per battle` (see [Limits](#limits-max-times-and-limit)). |
 
-**Content:** the effects, in the order they run: [Inflict](Inflict), [Gain](Gain), [Reduce](Reduce), [Heal](Heal), [ExtraDamage](ExtraDamage), [Get](Get), [Activate](Activate), [Burst](Burst), [Convert and Entangle](Amplitude), [Power](Power), [AttackWeight](AttackWeight), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), [Rival](Rival), [Speed](Speed), [Use](Use), [PreventStagger](PreventStagger), [MinimumHP](MinimumHP), [NullifyDamage](NullifyDamage), [StaggerThreshold](StaggerThreshold), [RemoveThreshold](RemoveThreshold), [RecoverStagger](RecoverStagger), [Retreat](Retreat), [Discard](Discard), [Field and Consume](Field), and the flow elements [If](If), [ForEach](ForEach), [Chance](Chance), [NextCoin](NextCoin) and [Grant](Grant).
+**Content:** the effects, in the order they run: [Inflict](Inflict), [Gain](Gain), [Reduce](Reduce), [InflictBonus](InflictBonus), [Heal](Heal), [ExtraDamage](ExtraDamage), [Get](Get), [Activate](Activate), [Burst](Burst), [Convert and Entangle](Amplitude), [Power](Power), [AttackWeight](AttackWeight), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), [Rival](Rival), [Speed](Speed), [Use](Use), [PreventStagger](PreventStagger), [MinimumHP](MinimumHP), [NullifyDamage](NullifyDamage), [StaggerThreshold](StaggerThreshold), [RemoveThreshold](RemoveThreshold), [RecoverStagger](RecoverStagger), [Retreat](Retreat), [Discard](Discard), [Field and Consume](Field), and the flow elements [If](If), [ForEach](ForEach), [Chance](Chance), [NextCoin](NextCoin) and [Grant](Grant).
 
 ## Triggers
 
@@ -130,6 +130,37 @@ See [Field](Field). Passives, custom statuses and granted triggers of the other 
 | `On Ally Status Damage` | When **another** ally on the field takes HP damage from a status (Bleed, Burn, a custom status...), after the damage. `damage dealt` is that damage, and the condition `trigger status` tells which status it was. What the Shield stops doesn't count. *"When other units among allies take Bleed damage"*. |
 | `On Ally Consume` | When **another** ally consumes some of a field status with `<Consume>`. `trigger status` tells which one. *"When other units among allies consume Bloodfeast"*. |
 
+### On Gain
+
+| Trigger | When it fires |
+|---|---|
+| `On Gain` | When the unit gains a status (more than 0) with a [Gain](Gain) of its **own** skills or coins, right after it: its passives, custom statuses and granted triggers, with no target. Not a Gain of a passive, a status, a granted trigger or an E.G.O, and not the skill or the coin itself, so a `Gain` inside doesn't fire it again. Only in combat (not in `Turn Start`, nor with `next-turn`). `trigger status` tells which status, and `gained potency` / `gained count` how much. |
+
+"When gaining Poise Potency/Count using this unit's own Skills and Coin effects: Gain 1 more of each" (Blade Lineage Mentor Meursault):
+```xml
+<When condition="On Gain">
+    <If condition="trigger status" status="poise" equals="1"><Then>
+        <If condition="gained potency" more-than="0"><Then><Gain status="poise" potency="true">1</Gain></Then></If>
+        <If condition="gained count" more-than="0"><Then><Gain status="poise" count="true">1</Gain></Then></If>
+    </Then></If>
+</When>
+```
+**In game:** When gaining Poise using this unit's own Skills or Coin effects, if it gives Potency, gain 1 Poise and if it gives Count, gain +1 Poise Count
+
+"Give 1 Poise Potency and +1 Count to 2 other Blade Lineage allies that have the least Poise":
+```xml
+<When condition="On Gain">
+    <If condition="trigger status" status="poise" equals="1"><Then>
+        <ForEach group="other allies" order="potency:poise" maxOccurs="2">
+            <If condition="ally trait" trait="Blade Lineage" equals="1"><Then>
+                <Inflict status="poise" potency="true">1</Inflict>
+                <Inflict status="poise" count="true">1</Inflict>
+            </Then></If>
+        </ForEach>
+    </Then></If>
+</When>
+```
+
 ## Examples
 
 On a coin:
@@ -210,9 +241,9 @@ On a coin, the same reads `[Attack End] or [Ally Attack End] Gain +1 Poise Count
 
 `<When condition="Always">` is a permanent effect. It works on passives, on a skill's own Effect and on coins.
 
-- **It is checked again at every check:** when the combat phase starts and **before every roll** of the unit (each clash round, the attack, a Guard or an Evade, and before each coin is tossed). In an attack there is one more check after each coin is tossed and before its hits, so a [DamageBonus](DamageBonus) can depend on `coin heads`.
+- **It is checked again at every check:** when the combat phase starts and **before every roll** of the unit (each clash round, the attack, a Guard or an Evade, and before each coin is tossed). In an attack there is one more check after each coin is tossed and before its hits, so a [DamageBonus](DamageBonus) can depend on `coin heads`, and another one when a coin turns out critical, before that hit's damage (`coin crit`).
 - **Before each check, what it did is undone,** and then it runs again. So it **never stacks**, and it stops as soon as its conditions stop holding.
-- **Only these are undone:** [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), the four [Power](Power)s (`CoinPower`, `BasePower`, `FinalPower`, `ClashPower`), [AttackWeight](AttackWeight), [Speed](Speed) (and `MinSpeed`/`MaxSpeed`), [Rival](Rival) and [Grant](Grant). Anything else (a [Gain](Gain), an [Inflict](Inflict)...) loads, but runs again on every check without being undone: don't use it in an `Always`.
+- **Only these are undone:** [DamageBonus](DamageBonus), [DamageTaken](DamageTaken), [CritDamage](CritDamage), [CritDamageTaken](CritDamageTaken), [CritChance](CritChance), the four [Power](Power)s (`CoinPower`, `BasePower`, `FinalPower`, `ClashPower`), [AttackWeight](AttackWeight), [Speed](Speed) (and `MinSpeed`/`MaxSpeed`), [InflictBonus](InflictBonus), [Rival](Rival) and [Grant](Grant). Anything else (a [Gain](Gain), an [Inflict](Inflict)...) loads, but runs again on every check without being undone: don't use it in an `Always`.
 - **On a skill**, it only counts while that skill is being used.
 - **On a coin**, it only counts while that coin is the current one: from the check before its toss until the end of its hits (on all its targets). Each coin counts on its own: two coins with `+30%` give `+30%` each, never `+60%`.
 - **On a passive**, while the passive is active. At Turn End all of them are switched off.
@@ -242,9 +273,9 @@ The description ends with `(once per turn)`, `(once per coin)`... with `max-time
 
 - `condition` is required, and must be written exactly as in the tables (capitals and spaces). A typo fails to load:
   `The 'condition' attribute is invalid - The value 'On Hti' is invalid according to its datatype 'http://bingus/schemas/code:whenEnum' - The Enumeration constraint failed.`
-- **Where the effects come from.** When a trigger of a skill fires, it runs, in this order: the coin's `When`s (for the coin triggers), the skill's own Effect, the active passives of its unit, its custom statuses and what was given to it with [Grant](Grant). Unit triggers (`Before Getting Hit`, `On Ally Death`, `On Ally Kill`, `On Ally Status Damage`, `On Ally Consume`, `On Ally Discard`, `Ally Attack End`, `Enemy Attack End`, `On Tremor Burst`, `On Trigger Tremor Burst`) run only passives, custom statuses and granted triggers; `On Discard`, the discarded skill's own Effect first and then those. Turn triggers (`Turn Start`, `Combat Start`, `Turn End`) run on every living unit on the field and in support, with no target.
+- **Where the effects come from.** When a trigger of a skill fires, it runs, in this order: the coin's `When`s (for the coin triggers), the skill's own Effect, the active passives of its unit, its custom statuses and what was given to it with [Grant](Grant). Unit triggers (`Before Getting Hit`, `On Ally Death`, `On Ally Kill`, `On Ally Status Damage`, `On Ally Consume`, `On Ally Discard`, `On Gain`, `Ally Attack End`, `Enemy Attack End`, `On Tremor Burst`, `On Trigger Tremor Burst`) run only passives, custom statuses and granted triggers; `On Discard`, the discarded skill's own Effect first and then those. Turn triggers (`Turn Start`, `Combat Start`, `Turn End`) run on every living unit on the field and in support, with no target.
 - Several `When`s with the same `condition` in one Effect all run, one after the other.
-- **What `target` is** depends on the trigger: the unit being hit in the hit triggers, the attacker in `Before Getting Hit` and `Enemy Attack End`, the fallen ally in `On Ally Death`, the dead enemy in `On Ally Kill`, the ally that took the damage or consumed in `On Ally Status Damage` and `On Ally Consume`, the enemy attacked in `On Assist Attack End` and `On Assist Attack Fail`, the discarding ally in `On Ally Discard`, the unit itself in `On Tremor Burst`, the unit bursted in `On Trigger Tremor Burst`. In `Turn Start`, `Combat Start`, `Turn End` and `On Discard` there is no target: an [Inflict](Inflict) outside a [ForEach](ForEach) does nothing.
+- **What `target` is** depends on the trigger: the unit being hit in the hit triggers, the attacker in `Before Getting Hit` and `Enemy Attack End`, the fallen ally in `On Ally Death`, the dead enemy in `On Ally Kill`, the ally that took the damage or consumed in `On Ally Status Damage` and `On Ally Consume`, the enemy attacked in `On Assist Attack End` and `On Assist Attack Fail`, the discarding ally in `On Ally Discard`, the unit itself in `On Tremor Burst`, the unit bursted in `On Trigger Tremor Burst`. In `Turn Start`, `Combat Start`, `Turn End`, `On Discard` and `On Gain` there is no target: an [Inflict](Inflict) outside a [ForEach](ForEach) does nothing.
 - **`max-times` only counts when the `When` did something.** An [If](If) that is false or a [Chance](Chance) that fails does not use up a time, so the limit can be shared between the branches of an `If`.
 - `or` takes trigger names separated by `|`, and they share the `max-times` (there is one count for the whole `When`). The description joins the tags: `[Clash Win] or [Clash Lose] or [On Evade] Heal 3 SP`.
 - **What fails to load:**

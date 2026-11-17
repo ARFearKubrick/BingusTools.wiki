@@ -6,7 +6,10 @@ Gives sin resources to your team: the resources that pay for E.G.O.
 
 | Attribute | Required | Meaning |
 |---|---|---|
-| `sin` | Yes | Which sin: `wrath`, `lust`, `sloth`, `gluttony`, `gloom`, `pride` or `envy` (lowercase). |
+| `sin` | One of the two | Which sin: `wrath`, `lust`, `sloth`, `gluttony`, `gloom`, `pride` or `envy` (lowercase). |
+| `least-owned` | One of the two | Instead of `sin`: how many sins (1 to 7) get the amount, each one. They are the ones the team has the fewest resources of (a sin it has none of counts as 0); if several are tied at the cut, they are picked at random. |
+
+Write `sin` **or** `least-owned`, never both.
 
 **Content:** how many, a whole number (`1`, `2`). Only a plain number: an expression like `target sp` does not work here.
 
@@ -37,6 +40,14 @@ Two sins in a row:
 ```
 **In game** (on a coin): [On Kill] Get 1 Pride and 1 Envy
 
+The 4 sins with the fewest resources, 2 each (a passive of LCE E.G.O::Lantern Yi Sang):
+```xml
+<When condition="Combat Start">
+    <Get least-owned="4">2</Get>
+</When>
+```
+**In game:** Combat Start: Gain 2 E.G.O resources for 4 least-owned Affinities
+
 ## Details
 
 > [!WARNING]
@@ -47,7 +58,9 @@ Two sins in a row:
 - **Not to be confused with the resources a skill gives on its own:** every skill used already adds 1 of its sin to its team. `<Get>` is on top of that.
 - **Negative numbers** load (`<Get sin="lust">-1</Get>` reads "Get -1 Lust"), but the text is clumsy. Avoid them.
 - **Fails to load:**
-  - no `sin`: `The required attribute 'sin' is missing.`
+  - neither `sin` nor `least-owned`: `<Get> needs sin or least-owned.`
+  - both: `<Get> takes sin or least-owned, not both.`
+  - `least-owned` outside 1-7 (`least-owned="8"`): `<Get least-owned="8">: least-owned goes from 1 to 7.`
   - a sin that doesn't exist (`sin="red"`): `The 'sin' attribute is invalid - The value 'red' is invalid according to its datatype 'http://bingus/schemas/code:sin' - The Enumeration constraint failed.`
   - an expression as the amount: `The 'Get' element is invalid - The value 'target sp' is invalid according to its datatype 'Integer' - The string 'target sp' is not a valid Integer value.`
 

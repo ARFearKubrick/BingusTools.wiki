@@ -96,6 +96,7 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 | [`<Inflict>`](Inflict) | Inflicts a status on the target (Potency or Count, for some turns, next turn, random among several). |
 | [`<Gain>`](Gain) | The owner gains a status (or loses it, with a negative amount). |
 | [`<Reduce>`](Reduce) | Reduces a status's Potency or Count on the target. |
+| [`<InflictBonus>`](InflictBonus) | While it is on (inside `Always`), every Inflict of that status by the unit's skills gives N more: *"On Crit, this unit inflicts +2 more Bleed Potency using its Skills"*. |
 | [`<Activate>`](Activate) | Triggers a status's effect on the target, once or several times. |
 | [`<Burst>`](Burst) | Triggers a Burst (Tremor Burst by default). Each Tremor Burst fires `On Tremor Burst` and `On Trigger Tremor Burst` ([When](When#tremor-burst)). |
 | [`<Convert>`](Amplitude) | Amplitude Conversion: the target's Tremor becomes a variant of Tremor (Tremor - Scorch...), with the same Potency and Count. |
@@ -109,7 +110,7 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 | Element | What it does |
 |---|---|
 | [`<Heal>`](Heal) | Heals (or takes away) HP and SP. |
-| [`<Get>`](Get) | Gets sin resources. For now it does nothing in combat. |
+| [`<Get>`](Get) | Gets sin resources: of one sin, or of the N sins the team has the fewest of (`least-owned`). For now it does nothing in combat. |
 
 ### Power
 
@@ -126,13 +127,16 @@ It is not offered when the `On Hit` has other effects too (an `Inflict` would th
 |---|---|
 | [`<DamageBonus>`](DamageBonus) | +N % damage dealt: while it is on (inside `Always`), after a won clash (`Clash Win`) or for the next coin (`NextCoin`). |
 | [`<DamageTaken>`](DamageTaken) | +N % damage taken, while it is on (inside `Always`). |
+| [`<CritDamage>`](CritDamage) | +N % to the static modifier of critical hits, on top of their +20 % (inside `Always`): *"+5% Critical Damage for every Poise"*. |
+| [`<CritDamageTaken>`](CritDamageTaken) | +N % damage taken from critical hits (inside `Always`): *"take +(X * 3)% damage on Critical Hit"*. |
+| [`<CritChance>`](CritChance) | +N points of crit chance, on top of Poise's Potency × 5 (inside `Always` or a `Rival`): *"double the crit chance"*. |
 | [`<ExtraDamage>`](ExtraDamage) | Deals extra damage, pure or of a type and sin; it is not a hit. |
 
 ### The opponent
 
 | Element | What it does |
 |---|---|
-| [`<Rival>`](Rival) | The Powers, `DamageBonus` and `DamageTaken` inside it go to the unit's opponent (whoever clashes with it, hits it or is hit by it), only inside `Always`: *"In a Clash, the opponent has Clash Power -2"*. |
+| [`<Rival>`](Rival) | The Powers, `DamageBonus`, `DamageTaken` and `CritChance` inside it go to the unit's opponent (whoever clashes with it, hits it or is hit by it), only inside `Always`: *"In a Clash, the opponent has Clash Power -2"*. |
 
 ### Stagger and minimum HP
 

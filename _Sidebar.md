@@ -34,6 +34,7 @@
 - [Inflict](Inflict)
 - [Gain](Gain)
 - [Reduce](Reduce)
+- [InflictBonus](InflictBonus)
 - [Activate](Activate)
 - [Burst](Burst)
 - [Convert and Entangle](Amplitude)
@@ -57,6 +58,9 @@
 - [Power](Power)
 - [DamageBonus](DamageBonus)
 - [DamageTaken](DamageTaken)
+- [CritDamage](CritDamage)
+- [CritDamageTaken](CritDamageTaken)
+- [CritChance](CritChance)
 - [ExtraDamage](ExtraDamage)
 - [Rival](Rival)
 

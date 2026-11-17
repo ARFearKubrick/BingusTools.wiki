@@ -58,6 +58,7 @@ A value is one of these:
 | `retreats` | How many times it has retreated in this combat ([Retreat](Retreat)). |
 | `away-turns` | The turns of its last absence from the field, in the reserve or retreated; 0 if it was never away. It keeps the value once back. |
 | `targeting` | Only in `where` and `order` of a [ForEach](ForEach): how many Skills of other units target it this turn. As a value, write `targeting <unit>`. |
+| `team trait:<trait>`, `alive trait:<trait>`, `defeated trait:<trait>` | How many allies have that `<Trait>` (see `team trait` and the others under [Condition values](#condition-values)), as a value: `alive trait:blade lineage / 3` reads "(# of Blade Lineage allies on the field / 3)". Without the `:` and the trait, it fails to load. |
 | `count:<status>`, `potency:<status>` | Only in `where` and `order` of a [ForEach](ForEach): the Count or the Potency of that status on the unit (0 if it doesn't have it): `count:unrelenting storm`. Unique statuses of that kind count too. As a value, write `<unit> <status> count` or `<unit> <status>` (see [above](#syntax)). |
 
 ### Battle values
@@ -71,6 +72,7 @@ A value is one of these:
 | `stagger by damage` | Only in `When Staggered` ([When](When)): 1 if damage staggered the unit (a hit or an effect's damage), 0 if a raised threshold did (Tremor Burst, a winning Clashable Guard, [StaggerThreshold](StaggerThreshold)). |
 | `discarded rank` | Only in `On Discard` and `On Ally Discard` ([Discard](Discard)): the rank (1-3) of the discarded skill. `<Gain status="damage up">discarded rank</Gain>` reads "gain Damage Up equal to the Discarded Skill Rank". |
 | `threshold raised` | Only in `On Tremor Burst` and `On Trigger Tremor Burst` ([When](When#tremor-burst)): how much the Tremor Burst raised the Stagger Threshold (0 if there were no thresholds left). `value="threshold raised / 4"` reads "for every 4 Stagger Threshold raised". |
+| `gained potency`, `gained count` | Only in `On Gain` ([When](When#on-gain)): the Potency / Count the unit has just gained. |
 | `unopposed` | 1 while the skill in use attacks without a clash, 0 otherwise. |
 | `skill pierce`, `skill slash`, `skill blunt` | 1 if the skill in use is of that attack type, 0 otherwise. |
 | `alive allies` | Living units on the field on this unit's side, itself included. |
@@ -78,12 +80,15 @@ A value is one of these:
 | `backup allies` | Units of this side waiting to enter: the reserve and the ones that retreated and will come back. |
 | `backup enemies` | The same, on the other side. |
 | `coin heads`, `coin tails` | 1 if the coin being resolved landed Heads / Tails, 0 otherwise. |
+| `coin crit` | 1 if the coin being resolved is a Critical Hit (Poise), 0 otherwise. |
 | `prev-coin heads`, `prev-coin tails` | 1 if the previous coin of this skill's attack landed Heads / Tails. |
 | `prev-coin hit` | 1 if the previous coin hit at least one target. |
 | `damage dealt` | The damage of the hit being resolved. 0 outside a hit. |
 | `target weak` | 1 if the target is Weak or Fatal to the skill's attack type or sin. |
 | `target main` | 1 if the target is the main target of the skill in use, 0 if it is a sub-target. |
 | `skill targets` | How many different targets the skill in use has. |
+| `skill rank` | The rank of the skill in use: 1, 2 or 3 (Skill 1, 2, 3). |
+| `skill coins` | How many Coins the skill in use has. |
 | `win rate` | The clash win rate of the skill in use, 0-100. |
 
 See the [condition table](#condition-values) for exactly when each one is set.
@@ -120,7 +125,7 @@ The Potency times the Count of one status (Transpierce, Wedge Office Rep Outis):
     <DamageBonus max="100">target tremor * target tremor count</DamageBonus>
 </When>
 ```
-**In game:** [On Use] Deal +(Tremor on target x Tremor Count on target)% damage (max 100)
+**In game:** [On Use] Deal +(Tremor on target x Tremor Count on target)% damage (Max 100%)
 
 The Count of a status:
 ```xml
@@ -237,8 +242,11 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 | `skill slash` | 1 if the skill in use is Slash, 0 if not. |
 | `skill blunt` | 1 if the skill in use is Blunt, 0 if not. |
 | `skill targets` | How many different targets the skill in use has (main and extra); 0 without a skill. `more-than="2"`: "this skill has 3+ targets". |
+| `skill rank` | The rank of the skill in use among the attack skills of its Identity: 1, 2 or 3 (Skill 1, 2, 3); an extra skill with `equivalence`, the rank of its skill; a defense, an E.G.O or no skill, 0. In the Effect of a custom status, the holder's skill. `equals="1"` reads "the skill is Skill 1"; `more-than="0" less-than="3"`, "the skill is Skill 1 or 2"; `more-than="0"`, "the skill is an Attack Skill". |
+| `skill coins` | How many Coins the skill in use has in its XML (not the ones a [Use](Use) adds); 0 without a skill. Reads "# of Coins": `3 / skill coins` is "(3 / # of Coins)". |
 | `coin heads` | 1 if the coin of the attack being resolved landed Heads, 0 if not. Valid from its toss until `Heads Attack End` / `Tails Attack End`; 0 in `Coin Start`, `Attack End`, the clash and defenses. In an `Always` it works for [DamageBonus](DamageBonus) and [DamageTaken](DamageTaken) (checked again after the toss), not for that coin's Power, already calculated. |
 | `coin tails` | The same, for Tails. |
+| `coin crit` | 1 if the coin of the attack being resolved is a Critical Hit (Poise), 0 if not. The crit is rolled once per coin, at its first hit that lands, so it is valid from there until `Heads Attack End` / `Tails Attack End`; 0 in `Coin Start`, `Before Getting Hit`, `Attack End`, the clash, defenses and damage estimates. In an `Always` it works for [DamageBonus](DamageBonus) (checked again right after the crit roll, before that hit's damage): "+60% Damage on Critical Hit". |
 | `prev-coin heads` | 1 if the previous coin of this skill's attack landed Heads, 0 if not. Valid from the next coin's `Coin Start` until `Attack End` (there, the last coin tossed). 0 on the first coin, in the clash, in defenses and in damage estimates. Coins broken in the clash don't count. |
 | `prev-coin tails` | The same, for Tails. |
 | `prev-coin hit` | 1 if the previous coin hit at least one target (if all of them evaded, 0). |
@@ -247,9 +255,13 @@ The `condition` of an [If](If) is **one value from this fixed list** (no arithme
 | `field status` | The sum of the values of the [field statuses](Field) in `status="..."` (`status="bloodfeast"`); 0 if they aren't active. `more-than="0"` reads "there is 1+ Buffet on the field". |
 | `discarded rank` | Only in `On Discard` and `On Ally Discard` ([Discard](Discard)): the rank (1-3) of the discarded skill. `more-than="this insight"`: "if the Discarded Skill Rank is higher than (Insight on self)". |
 | `threshold raised` | Only in `On Tremor Burst` and `On Trigger Tremor Burst` ([When](When#tremor-burst)): how much the Tremor Burst raised the Stagger Threshold; in `On Trigger Tremor Burst`, also what the `On Tremor Burst` of the unit bursted raised. |
-| `trigger status` | Only in `On Ally Status Damage`, `On Ally Consume` ([When](When#field-statuses)), `On Assist Attack End` and `On Assist Attack Fail` ([Assist Attack](AssistAttack)): 1 if the status that fired it is one of `status="..."` (`status="bleed+burn"`, `status="exalted command"`), 0 if not. `equals="1"` reads "it comes from Bleed". |
+| `gained potency`, `gained count` | Only in `On Gain` ([When](When#on-gain)): the Potency / Count the unit has just gained with that `Gain` (0 the one it didn't). `more-than="0"` reads "it gives Potency" / "it gives Count". In another trigger it fails to load: `'gained count' only works in <When condition="On Gain">: what the unit has just gained.` |
+| `trigger status` | Only in `On Ally Status Damage`, `On Ally Consume` ([When](When#field-statuses)), `On Gain` ([When](When#on-gain)), `On Assist Attack End` and `On Assist Attack Fail` ([Assist Attack](AssistAttack)): 1 if the status that fired it (in `On Gain`, the one gained) is one of `status="..."` (`status="bleed+burn"`, `status="exalted command"`), 0 if not. `equals="1"` reads "it comes from Bleed". |
 | `ally identity` | 1 if the unit of the [ForEach](ForEach) is the Identity named in `identity="..."` (not case-sensitive), 0 if not. `equals="1"` reads "if they are Full-Stop Office Fixer Heathcliff". |
 | `team identity` | 1 if an Identity named in `identity="..."` (not case-sensitive) is or was on the owner's team in this combat: field or support, alive or defeated. The owner itself counts. |
+| `team trait` | How many units of the owner's side have the `<Trait>` in `trait="..."` (not case-sensitive) in this combat: field or support, alive or defeated, the owner included. `more-than="5"` reads "there are 6+ Blade Lineage allies in this Encounter". |
+| `alive trait` | How many units alive on the owner's field have that `<Trait>`, the owner included (like `alive allies`). |
+| `defeated trait` | How many **other** units of the owner's side with that `<Trait>` have been defeated in this combat. `more-than="2"` reads "3+ other Blade Lineage allies have been defeated". |
 | `status potency` | **Only in the Effect of a custom status:** the Potency of that status on its holder. Shown as X. |
 | `status count` | **Only in the Effect of a custom status:** the Count of that status on its holder. Shown as Y. |
 | `value` | Any [value](#syntax), the one in `value="..."`, an expression too: `<If condition="value" value="this poise + target tremor" more-than="5">` reads "At 6+ (Poise on self + Tremor on target)". See [If](If#any-value-conditionvalue). |

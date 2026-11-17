@@ -1,6 +1,6 @@
 # Rival
 
-`<Rival>` makes the effects inside it apply to the unit's **opponent** instead of the unit itself. It is for texts like *"In a Clash, the opponent has Clash Power -2"*. Inside go the effects you already know: the [Powers](Power), [DamageBonus](DamageBonus) and [DamageTaken](DamageTaken).
+`<Rival>` makes the effects inside it apply to the unit's **opponent** instead of the unit itself. It is for texts like *"In a Clash, the opponent has Clash Power -2"*. Inside go the effects you already know: the [Powers](Power), [DamageBonus](DamageBonus), [DamageTaken](DamageTaken) and [CritChance](CritChance).
 
 ## Syntax
 
@@ -15,6 +15,7 @@
 | `<CoinPower>` | The same, for each of its Heads coins. Broken coins don't count. |
 | `<DamageBonus>` | It deals N% more (or less) damage to this unit. |
 | `<DamageTaken>` | It takes N% more (or less) damage from this unit. |
+| `<CritChance>` | N more (or fewer) points of crit chance on its hits on this unit: *"+10% chance for this unit to be Critically hit"*. |
 
 Each element takes its usual [value](Values) (a number or an expression) and its `max`.
 
@@ -71,7 +72,7 @@ The damage the opponent takes from this unit:
 - **It shows in the combat log:** in the `BASE` of the opponent's `ROLL`, `GUARD` or `EVADE`, and in the `POWER`, `COINPOWER` and `DAMAGE` of its `HIT` lines on the owner. It is not in the win rate shown on the card.
 - **What fails to load:**
   - Outside an `Always`: `<Rival> only works inside <When condition="Always"> (or <Grant condition="Always">): <When condition="Always"><Rival><ClashPower>-2</ClashPower></Rival></When>.`
-  - Anything else inside (an `Inflict`, a `Chance`, another `Rival`...): `<Inflict> does not work inside <Rival>: only CoinPower, BasePower, FinalPower, ClashPower, DamageBonus and DamageTaken (with If around them).`
+  - Anything else inside (an `Inflict`, a `Chance`, another `Rival`...): `<Inflict> does not work inside <Rival>: only CoinPower, BasePower, FinalPower, ClashPower, DamageBonus, DamageTaken and CritChance (with If around them).`
   - Straight inside a [ForEach](ForEach): `<Rival> does not work straight inside a <ForEach>: to give it to the units of the loop, wrap it in a <Grant condition="Always">.`
 
 ## See also

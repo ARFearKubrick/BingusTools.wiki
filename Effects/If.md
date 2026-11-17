@@ -23,7 +23,7 @@
 | `equals` | No | True if `condition` is exactly this whole number. Yes/no conditions are 1 or 0: `equals="1"` is "yes", `equals="0"` is "no". |
 | `status` | With `... status` | With `condition="target status"`, `user status` or `ally status`: the status ids to add up, separated by `+` (`bleed`, `burn+sinking`). |
 | `count` | No | `true`: with `... status`, compare the Count instead of the Potency. |
-| `trait` | With `... trait` | With `condition="target trait"`, `user trait` or `ally trait`: the `<Trait>` to look for, not case-sensitive (`The Middle`). |
+| `trait` | With `... trait` | With `condition="target trait"`, `user trait` or `ally trait`: the `<Trait>` to look for, not case-sensitive (`The Middle`). With `team trait`, `alive trait` or `defeated trait`: the `<Trait>` to count (`Blade Lineage`). |
 | `identity` | With `team identity` or `ally identity` | The name of the Identity to look for, not case-sensitive (`LCB Sinner Faust`): on this unit's team (`team identity`), or as the unit of the [ForEach](ForEach) (`ally identity`). |
 | `is` | No | A comparison in words: the lowest or highest of a group, an Absolute Resonance, or a win-rate word (see below). |
 
@@ -246,6 +246,16 @@ An Identity on the team, on a passive:
 ```
 **In game:** Combat Start: If LCB Sinner Faust is either defeated or participating in the Encounter, gain 2 Protection
 
+How many allies have a trait (In Memoriam, Blade Lineage Mentor Meursault):
+```xml
+<When condition="Combat Start">
+    <If condition="defeated trait" trait="Blade Lineage" more-than="2">
+        <Then><Gain status="remembrance">1</Gain></Then>
+    </If>
+</When>
+```
+**In game:** Combat Start: If 3+ other Blade Lineage allies have been defeated, gain 1 Remembrance
+
 Two statuses of different units (High-speed Stabbing, Wedge Office Rep Outis):
 ```xml
 <When condition="On Use">
@@ -280,7 +290,7 @@ The Potency times the Count of one status:
 - **What fails to load:**
   - No comparison: `<If condition="target sp"> has nothing to compare against: set more-than, less-than, equals or is.`
   - `... status` without `status`: `<If condition="target status"> needs status="..." with the statuses to add up, e.g. status="burn+sinking".`
-  - `... trait` without `trait`: `<If condition="user trait"> needs trait="...": the trait it looks for, e.g. trait="The Middle".` (the same for `team identity` without `identity`). `ally identity` without `identity`: `<If condition="ally identity"> needs identity="...": the name of the identity.`
+  - `... trait` without `trait`: `<If condition="user trait"> needs trait="...": the trait it looks for, e.g. trait="The Middle".` (the same for `team identity` without `identity`, and for `team trait`, `alive trait` and `defeated trait` without `trait`: `<If condition="team trait"> needs trait="...": the trait it counts, e.g. trait="Blade Lineage".`). `ally identity` without `identity`: `<If condition="ally identity"> needs identity="...": the name of the identity.`
   - A win-rate word with another condition: `is="favored" only works with condition="win rate".`
   - `absolute` with another condition: `is="absolute" only works with condition="highest resonance".`
   - `min`/`max` with `highest resonance`: `is="max allies" does not apply to highest resonance: use is="absolute".`

@@ -7,6 +7,7 @@ The unit takes N% more damage from hits (with a negative number, less) while the
 | Attribute | Required | Meaning |
 |---|---|---|
 | `max` | No | The amount never goes above this number. |
+| `min` | No | The amount never goes below this number: "Coin Power +(3 / # of Coins, minimum 1)" is `<CoinPower min="1">3 / skill coins</CoinPower>`. With `max` too, first the minimum, then the maximum. |
 
 **Content:** the percentage, a [value](Values): a number (`25`, `-10`) or an expression. Required.
 

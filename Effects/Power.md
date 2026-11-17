@@ -9,6 +9,7 @@ The four are written the same way:
 | Attribute | Required | Meaning |
 |---|---|---|
 | `max` | No | The amount never goes above this number. |
+| `min` | No | The amount never goes below this number: "Coin Power +(3 / # of Coins, minimum 1)" is `<CoinPower min="1">3 / skill coins</CoinPower>`. With `max` too, first the minimum, then the maximum. |
 
 **Content:** the amount, a [value](Values): a number (`2`, `-2`) or an expression (`target sinking`, `clash count`). Required.
 
@@ -50,6 +51,16 @@ Only for the next coin (Upheaval, LCB Sinner Heathcliff):
 </When>
 ```
 **In game:** [Heads Hit] Next Coin has +2 Power
+
+With a minimum (Swordplay of the Homeland, Blade Lineage Mentor Meursault):
+```xml
+<When condition="Always">
+    <If condition="skill rank" more-than="0" less-than="3">
+        <Then><CoinPower min="1">3 / skill coins</CoinPower></Then>
+    </If>
+</When>
+```
+**In game:** If the skill is Skill 1 or 2, Coin Power +(3 / # of Coins) (minimum 1; rounded down)
 
 ### BasePower
 

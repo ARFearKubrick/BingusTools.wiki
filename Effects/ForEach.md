@@ -9,7 +9,7 @@
 | `group` | Yes | Which units it goes through. One of the [groups](#groups) below. |
 | `where` | No | Keep only some of them: `min sp`, `max maxhp`, `hp% < 50`, `panic = 0`, `count:bleed < 2`... joined with `and`. |
 | `order` | No | The order to go through them: `sp` (lowest first), `-sp` (highest first), or `random`. |
-| `maxOccurs` | No | At most this many units. It counts only the units the content **did something to**. |
+| `maxOccurs` | No | At most this many units. It counts only the units the content **did something to**. A [value](Values): a number (`2`) or an expression (`this a-reson`: "(highest A-Reson.) allies"), worked out every time it runs; below 1, none. |
 | `max-times` | No | Each unit can be the unit of the loop (with the content doing something) at most this many times (1 or more) per period of `limit`: "once per ally". |
 | `limit` | No | Only with `max-times`: when the count goes back to 0. `per turn` (default), `per coin`, `per skill` or `per battle`, as in [When](When#limits-max-times-and-limit). |
 
@@ -213,6 +213,20 @@ On Ally Substitute or On Ally Return: For each target: for each target (max 2 ti
 • If they are Heishou Pack, heal 20 SP and inflict 1 The Heishou Lord<br>
 • Else, if they are Jia Family, heal 20 SP and inflict 1 The Heishou Lord<br>
 • Otherwise, heal 10 SP and inflict 1 The Heishou Lord
+
+A number of units worked out in battle: "Apply 1 Poise to (highest A-Reson.) other Blade Lineage allies, slowest first":
+```xml
+<When condition="Combat Start">
+    <ForEach group="other allies" order="speed" maxOccurs="this a-reson">
+        <If condition="ally trait" trait="Blade Lineage" equals="1">
+            <Then><Inflict status="poise">1</Inflict></Then>
+        </If>
+    </ForEach>
+</When>
+```
+**In game:** Combat Start: For the (this unit's highest A-Reson.) other allies with the lowest Speed: if they are Blade Lineage, give 1 Poise
+
+A cap ("2 times max") goes in an `If`/`Else` around it: values have no `min`.
 
 ## Details
 
