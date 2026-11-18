@@ -18,6 +18,8 @@ The **Skills** tab shows one skill at a time, as the game's skill panel does, an
 | 10 | **Each coin's effect** (`I Coin`, `II Coin`…) | Click to write it. The line also shows the coin's animation. |
 | 11 | **+ Skill extra** | Adds an extra skill to this one (see [Extra skills](#extra-skills)). |
 
+The details line of an attack skill also has **Duality**, faded when off. See [Duality](#duality).
+
 > [!NOTE]
 > Renaming a skill does not break anything: its extra skills follow the new name.
 
@@ -47,6 +49,37 @@ An **extra skill** is not a card and not a defense: it only comes out through a 
 
 > [!WARNING]
 > An `equivalence` with a name that does not exist stops the Identity from loading. Use the menu instead of typing it.
+
+## Duality
+
+A **Duality** skill can target an ally (any ally but its own unit). It is one skill: what is outside `<Duality>` works against anyone, and what is inside only works **if the target is an ally**. Against an ally it doesn't hit (no damage, no On Hit), doesn't clash, doesn't trigger the ally's defenses, and is used at Combat Start, before every skill that isn't Duality. Two Duality skills never clash with each other.
+
+- Double-click **Duality** on the details line to add an empty `<Duality/>` at the end of the skill. Double-click it again to remove it; if it already has effects, remove it with **Remove Duality and its effects** in the name plate menu.
+- With Duality on, **If target is an ally** shows up under the skill's effect: click it to write what the skill only does against an ally. Under each coin, **+ If target is an ally** adds the same for that coin.
+- Only attack skills that are not extra skills can have it. An E.G.O can't.
+
+```xml
+<Skill name="Retouche" base="6" coin="6" sin="pride" skillType="attack" attackType="slash" clashable="false" icon="...">
+    <Effect>
+        <When condition="On Use"><Gain status="poise">2</Gain></When>
+    </Effect>
+    <Coin><Effect><When condition="On Hit"><Inflict status="sinking">2</Inflict></When></Effect></Coin>
+    <Coin/>
+    <Duality>
+        <Effect><When condition="Attack End"><Inflict status="bleed">3</Inflict></When></Effect>
+        <Coin><Effect><When condition="Current Coin Attack End"><Heal sp="5"/></When></Effect></Coin>
+    </Duality>
+</Skill>
+```
+
+**In game:**<br>
+Duality<br>
+[On Use] Gain 2 Poise<br>
+[Attack End] If target is an ally, apply 3 Bleed<br>
+Coin 1: [On Hit] Inflict 2 Sinking<br>
+[Current Coin Attack End] If target is an ally, heal 5 SP
+
+The N-th `<Coin>` inside `<Duality>` adds to the skill's N-th coin; an empty `<Coin/>` skips one. More `<Coin>` than the skill has stops the Identity from loading. When what one `<When>` does against an ally is more than one sentence (or has an If or a `max-times`), the game lists it: *If target is an ally, activate the following effects (max 2 times per skill):* and one line per sentence.
 
 ## See also
 
